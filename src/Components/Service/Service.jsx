@@ -128,6 +128,12 @@ function Service() {
       desc: "Platform belajar dan materi kuliah yang membantu mahasiswa mengakses materi, progress belajar, quiz, bookmark, dan berbagai kebutuhan akademik dalam satu tempat.",
       link: "https://natara-hub.vercel.app/",
     },
+      {
+      icon: "fa-solid fa-flask",
+      title: "CHEMISTRY LABS",
+      desc: "Website edukasi interaktif yang dirancang untuk membantu pelajar memahami ilmu kimia melalui materi terstruktur, mulai dari konsep dasar, struktur atom, sistem periodik unsur, hingga reaksi kimia. Dilengkapi tabel periodik interaktif yang menyajikan informasi setiap unsur untuk memberikan pengalaman belajar yang lebih menarik dan informatif.",
+      link: "https://chemistrylabs.vercel.app/",
+    },
   ];
 
   /* =========================
