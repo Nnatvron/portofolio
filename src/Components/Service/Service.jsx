@@ -134,6 +134,12 @@ function Service() {
       desc: "Website edukasi interaktif yang dirancang untuk membantu pelajar memahami ilmu kimia melalui materi terstruktur, mulai dari konsep dasar, struktur atom, sistem periodik unsur, hingga reaksi kimia. Dilengkapi tabel periodik interaktif yang menyajikan informasi setiap unsur untuk memberikan pengalaman belajar yang lebih menarik dan informatif.",
       link: "https://chemistrylabs.vercel.app/",
     },
+          {
+      icon: "fa-user-graduate",
+      title: "PINTARA",
+      desc: "PINTARA merupakan platform pendaftaran peserta didik baru (PPDB) berbasis web yang memudahkan calon siswa melakukan registrasi, mengelola biodata, dan mengunggah dokumen persyaratan secara online. Dilengkapi dashboard khusus siswa dan admin untuk mengelola pendaftaran, verifikasi dokumen, pengumuman, serta hasil seleksi.",
+      link: "https://edaftar.vercel.app/",
+    },
   ];
 
   /* =========================
