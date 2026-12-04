@@ -138,7 +138,7 @@ function Service() {
       icon: "fa-user-graduate",
       title: "PINTARA",
       desc: "PINTARA merupakan platform pendaftaran peserta didik baru (PPDB) berbasis web yang memudahkan calon siswa melakukan registrasi, mengelola biodata, dan mengunggah dokumen persyaratan secara online. Dilengkapi dashboard khusus siswa dan admin untuk mengelola pendaftaran, verifikasi dokumen, pengumuman, serta hasil seleksi.",
-      link: "https://edaftar.vercel.app/",
+      link: "https://pintaraa.vercel.app/",
     },
   ];
 
