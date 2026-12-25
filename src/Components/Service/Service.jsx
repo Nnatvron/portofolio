@@ -90,7 +90,7 @@ function Service() {
       icon: "fa-solid fa-display",
       title: "QR CODE GENERATOR",
       desc: "QR Code Generator adalah website yang memungkinkan pengguna membuat QR code dari teks atau link.",
-      link: "https://qr-code-nnatvron.vercel.app/",
+      link: "https://qrcodeditor.vercel.app/",
     },
     {
       icon: "fa-solid fa-chart-line",
@@ -135,7 +135,7 @@ function Service() {
       link: "https://chemistrylabs.vercel.app/",
     },
           {
-      icon: "fa-user-graduate",
+      icon: "fa-solid fa-school",
       title: "PINTARA",
       desc: "PINTARA merupakan platform pendaftaran peserta didik baru (PPDB) berbasis web yang memudahkan calon siswa melakukan registrasi, mengelola biodata, dan mengunggah dokumen persyaratan secara online. Dilengkapi dashboard khusus siswa dan admin untuk mengelola pendaftaran, verifikasi dokumen, pengumuman, serta hasil seleksi.",
       link: "https://pintaraa.vercel.app/",
