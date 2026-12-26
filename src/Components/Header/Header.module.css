@@ -1,560 +1,802 @@
-/* ===============================
-   HERO SECTION
-   Prismatic Aurora Burst + Grid Background
-================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   GLOBAL HERO
+========================= */
 
 .hero {
   width: 100%;
-  margin: 0;
-  padding: 120px 8%;
-  font-family: "Poppins", sans-serif;
-  color: #fff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   min-height: 100vh;
-  box-sizing: border-box;
   position: relative;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-
+  isolation: isolate;
   background:
     radial-gradient(
-      ellipse 120% 80% at 70% 20%,
-      rgba(255, 20, 1, 0.15),
-      transparent 85%
+      circle at 78% 48%,
+      rgba(110, 0, 20, 0.17),
+      transparent 35%
     ),
     radial-gradient(
-      ellipse 100% 60% at 30% 10%,
-      rgba(255, 60, 60, 0.35),
-      transparent 85%
+      circle at 8% 90%,
+      rgba(100, 0, 15, 0.12),
+      transparent 35%
     ),
-    radial-gradient(
-      ellipse 90% 70% at 50% 0%,
-      rgba(138, 43, 226, 0.18),
-      transparent 85%
-    ),
-    radial-gradient(
-      ellipse 110% 50% at 80% 30%,
-      rgba(255, 215, 0, 0.08),
-      transparent 85%
-    ),
-    #000;
-
-  background-size: 200% 200%;
-  background-repeat: no-repeat;
-  background-position: center;
-  animation: moveInferno 22s ease-in-out infinite alternate;
+    #070709;
+  font-family: 'Poppins', sans-serif;
 }
 
-@keyframes moveInferno {
-  0% {
-    background-position: 0% 50%;
-    filter: brightness(1);
-  }
-
-  50% {
-    background-position: 100% 50%;
-    filter: brightness(1.1);
-  }
-
-  100% {
-    background-position: 0% 50%;
-    filter: brightness(1);
-  }
-}
-
-/* ===============================
-   GRID BACKGROUND
-================================= */
+/* BACKGROUND GRID */
 
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-
+  z-index: -2;
+  pointer-events: none;
   background-image:
     linear-gradient(
-      45deg,
-      transparent 49%,
-      rgba(229, 231, 235, 0.25) 49%,
-      rgba(229, 231, 235, 0.25) 51%,
-      transparent 51%
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
     ),
     linear-gradient(
-      -45deg,
-      transparent 49%,
-      rgba(229, 231, 235, 0.25) 49%,
-      rgba(229, 231, 235, 0.25) 51%,
-      transparent 51%
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
     );
+  background-size: 65px 65px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
 
-  background-size: 40px 40px;
-  opacity: 0.25;
+/* AMBIENT BACKGROUND */
 
-  mask-image:
-    radial-gradient(
-      ellipse 100% 80% at 50% 0%,
-      #000 50%,
-      transparent 90%
-    );
-
-  -webkit-mask-image:
-    radial-gradient(
-      ellipse 100% 80% at 50% 0%,
-      #000 50%,
-      transparent 90%
-    );
-
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  right: -250px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: rgba(150, 0, 25, 0.08);
+  filter: blur(120px);
+  z-index: -1;
   pointer-events: none;
 }
 
-/* ===============================
+/* =========================
    HERO CONTAINER
-================================= */
+========================= */
 
 .hero_container {
   width: 100%;
-  max-width: 1300px;
+  max-width: 1350px;
   margin: 0 auto;
-
+  padding: 110px 7% 80px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-
-  flex-wrap: nowrap;
-  gap: 60px;
-
+  justify-content: space-between;
+  gap: 35px;
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
-/* ===============================
-   LEFT TEXT INFO
-================================= */
+/* =========================
+   LEFT CONTENT
+========================= */
 
 .hero_info {
   width: 55%;
-  max-width: 600px;
-}
-
-.hero_info h1 {
-  font-size: 3.2rem;
-  line-height: 1.1;
-  font-weight: 700;
-  margin-bottom: 25px;
-
-  color: #fff;
-
-  text-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
-}
-
-/* ===============================
-   GLITCH TEXT
-================================= */
-
-.glitch {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   position: relative;
+  z-index: 3;
+}
+
+/* INTRO LABEL */
+
+.hero_eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ff3348;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.eyebrow_line {
   display: inline-block;
-
-  /* Text sedikit dikecilkan */
-  font-size: 0.8em;
-
-  /* Menjaga layout saat scramble */
-  min-width: 260px;
-
-  color: var(--main-color);
-
-  text-shadow:
-    0 0 12px rgba(255, 49, 49, 0.6);
-
-  animation: glitchFlicker 2s infinite;
+  width: 32px;
+  height: 2px;
+  background: #ff263f;
+  box-shadow: 0 0 12px rgba(255, 30, 55, 0.7);
 }
 
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
+/* NAME */
 
-  position: absolute;
-  left: 0;
-  top: 0;
-
+.hero_name {
   width: 100%;
-  height: 100%;
-
-  overflow: hidden;
-  pointer-events: none;
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2.5px;
+  color: #ffffff;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.04);
 }
 
-.glitch::before {
-  left: 2px;
-
-  text-shadow: -2px 0 cyan;
-
-  clip-path: inset(0 0 60% 0);
-
-  animation: glitchTop 1.8s infinite linear alternate-reverse;
+.name_dot {
+  color: #ff263f;
+  text-shadow: 0 0 18px rgba(255, 25, 50, 0.65);
 }
 
-.glitch::after {
-  left: -2px;
+/* RED ACCENT */
 
-  text-shadow: -2px 0 red;
-
-  clip-path: inset(60% 0 0 0);
-
-  animation: glitchBottom 1.4s infinite linear alternate-reverse;
+.name_accent {
+  width: 75px;
+  height: 3px;
+  margin: 22px 0 20px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #ff263f,
+    rgba(255, 38, 63, 0.08)
+  );
+  box-shadow: 0 0 14px rgba(255, 38, 63, 0.35);
 }
 
-@keyframes glitchTop {
-  0% {
-    clip-path: inset(0 0 70% 0);
-  }
-
-  50% {
-    clip-path: inset(10% 0 40% 0);
-  }
-
-  100% {
-    clip-path: inset(0 0 60% 0);
-  }
-}
-
-@keyframes glitchBottom {
-  0% {
-    clip-path: inset(60% 0 0 0);
-  }
-
-  50% {
-    clip-path: inset(40% 0 20% 0);
-  }
-
-  100% {
-    clip-path: inset(70% 0 0 0);
-  }
-}
-
-@keyframes glitchFlicker {
-  0% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.85;
-  }
-
-  100% {
-    opacity: 1;
-  }
-}
-
-/* ===============================
-   HERO SUBTITLE
-================================= */
+/* SUBTITLE */
 
 .hero_info h2 {
-  font-size: 22px;
-  margin-bottom: 16px;
-  font-weight: 400;
-
-  color: rgba(255, 255, 255, 0.85);
+  position: relative;
+  width: fit-content;
+  color: #f1f1f4;
+  font-size: clamp(15px, 1.6vw, 19px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  margin: 0 0 18px;
 }
 
-.hero_info p {
-  margin-bottom: 28px;
+/* DESCRIPTION */
 
-  line-height: 1.7;
-
-  color: rgba(255, 255, 255, 0.8);
-
-  font-size: 16px;
-  font-weight: 300;
-
-  letter-spacing: 0.3px;
-
-  max-width: 90%;
+.hero_description {
+  max-width: 510px;
+  color: #a5a5b0;
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: 0.15px;
+  margin: 0 0 16px;
 }
 
-/* ===============================
+/* QUOTE */
+
+.hero_quote {
+  max-width: 480px;
+  color: #777783;
+  font-size: 13px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 0 0 28px;
+  padding-left: 14px;
+  border-left: 2px solid rgba(255, 38, 63, 0.55);
+}
+
+/* =========================
    SOCIAL ICONS
-================================= */
+   TEXTURED GLASSMORPHISM
+========================= */
 
 .social_icons {
   display: flex;
   align-items: center;
+  gap: 13px;
+  margin-bottom: 32px;
+}
 
-  gap: 35px;
-  margin: 35px 0;
+.social_icons a {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 
-  flex-wrap: wrap;
+  color: #c5c5ce;
+  font-size: 17px;
+  text-decoration: none;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.015) 45%,
+      rgba(255, 20, 45, 0.045)
+    ),
+    rgba(20, 20, 25, 0.65);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+    0 5px 15px rgba(0, 0, 0, 0.18),
+    0 0 12px rgba(255, 20, 45, 0.035);
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+
+  will-change: transform;
+}
+
+/* GLASS REFLECTION */
+
+.social_icons a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.13),
+    transparent 35%,
+    transparent 65%,
+    rgba(255, 40, 60, 0.08)
+  );
+
+  opacity: 0.65;
+}
+
+/* FINE GLASS TEXTURE */
+
+.social_icons a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+
+  opacity: 0.35;
 }
 
 .social_icons i {
   position: relative;
-
-  width: 48px;
-  height: 48px;
-
-  font-size: 25px;
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #fff;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-
-  border: 1px solid rgba(255, 255, 255, 0.25);
-
+  z-index: 2;
   transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    background 0.35s ease;
-
-  cursor: pointer;
+    color 0.3s ease,
+    transform 0.2s ease;
+  will-change: transform;
 }
 
-.social_icons i:hover {
-  transform: translateY(-5px) scale(1.05);
+/* SOCIAL HOVER */
+
+.social_icons a:hover {
+  color: #ffffff;
+
+  border-color: rgba(255, 50, 70, 0.48);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.025) 45%,
+      rgba(255, 20, 45, 0.12)
+    ),
+    rgba(28, 16, 20, 0.8);
 
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.4),
-    0 0 20px rgba(255, 49, 49, 0.35);
+    inset 0 1px 1px rgba(255, 255, 255, 0.17),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.3),
+    0 5px 18px rgba(0, 0, 0, 0.25),
+    0 0 16px rgba(255, 25, 50, 0.12);
 }
 
-/* ===============================
-   BUTTONS
-================================= */
+/* =========================
+   HERO BUTTONS
+   TEXTURED GLASSMORPHISM
+========================= */
 
 .hero_btns {
   display: flex;
   align-items: center;
+  gap: 15px;
+}
 
-  flex-wrap: wrap;
-  gap: 25px;
+.hero_btns a {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: 10px;
 }
 
 .hero_btns button {
-  font-size: 15px;
+  min-width: 145px;
+  padding: 13px 22px;
 
-  padding: 15px 32px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 
-  border-radius: 999px;
-
-  border: 1px solid rgba(255, 255, 255, 0.25);
-
-  background: rgba(255, 255, 255, 0.08);
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
-  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  outline: none;
 
   cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #ffffff;
 
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    background 0.35s ease;
-}
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.13),
+      rgba(255, 255, 255, 0.025) 45%,
+      rgba(255, 30, 50, 0.06)
+    ),
+    rgba(20, 20, 25, 0.7);
 
-.hero_btns button:hover {
-  transform: translateY(-4px) scale(1.04);
-
-  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 
   box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.4),
-    0 0 25px rgba(255, 49, 49, 0.35);
+    inset 0 1px 1px rgba(255, 255, 255, 0.13),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+    0 6px 18px rgba(0, 0, 0, 0.2),
+    0 0 14px rgba(255, 20, 45, 0.045);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease,
+    transform 0.18s ease-out;
+
+  will-change: transform;
 }
 
-/* ===============================
-   HERO IMAGE / 3D MODEL
-================================= */
+/* BUTTON GLASS REFLECTION */
+
+.hero_btns button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.16),
+    transparent 35%,
+    transparent 68%,
+    rgba(255, 35, 55, 0.1)
+  );
+
+  opacity: 0.7;
+}
+
+/* BUTTON TEXTURE */
+
+.hero_btns button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+
+  opacity: 0.4;
+}
+
+/* HIRE ME - RED GLASS */
+
+.hero_btns a:first-child button {
+  border-color: rgba(255, 55, 75, 0.32);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 65, 85, 0.2),
+      rgba(180, 0, 25, 0.12) 48%,
+      rgba(255, 30, 50, 0.07)
+    ),
+    rgba(30, 10, 15, 0.8);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 180, 185, 0.15),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+    0 6px 18px rgba(0, 0, 0, 0.2),
+    0 0 16px rgba(255, 20, 45, 0.1);
+}
+
+.hero_btns a:first-child button:hover {
+  border-color: rgba(255, 65, 85, 0.6);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 75, 95, 0.27),
+      rgba(190, 0, 30, 0.17) 48%,
+      rgba(255, 30, 50, 0.12)
+    ),
+    rgba(35, 10, 16, 0.88);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 180, 185, 0.2),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+    0 7px 20px rgba(0, 0, 0, 0.24),
+    0 0 20px rgba(255, 20, 45, 0.17);
+}
+
+/* EXPLORE PROJECTS - DARK GLASS */
+
+.hero_btns a:last-child button {
+  color: #eeeeF2;
+
+  border-color: rgba(255, 255, 255, 0.16);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.11),
+      rgba(255, 255, 255, 0.015) 48%,
+      rgba(255, 30, 50, 0.035)
+    ),
+    rgba(20, 20, 25, 0.7);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.11),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+    0 5px 15px rgba(0, 0, 0, 0.18);
+}
+
+.hero_btns a:last-child button:hover {
+  color: #ffffff;
+
+  border-color: rgba(255, 55, 75, 0.48);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.15),
+      rgba(255, 255, 255, 0.02) 48%,
+      rgba(255, 30, 50, 0.09)
+    ),
+    rgba(25, 17, 21, 0.8);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+    0 6px 18px rgba(0, 0, 0, 0.22),
+    0 0 16px rgba(255, 25, 50, 0.1);
+}
+
+/* =========================
+   CUSTOM CURSOR
+========================= */
+
+.cursor {
+  display: none !important;
+}
+
+/* =========================
+   RIGHT CONTENT / ORB
+========================= */
 
 .hero_img {
   width: 45%;
-
+  min-width: 0;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
-
   position: relative;
+  isolation: isolate;
 }
 
-/* ===============================
-   TABLET
-================================= */
+.orb_scene {
+  width: min(100%, 490px);
+  aspect-ratio: 1 / 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+  overflow: visible;
+  animation: orbFloat 8s ease-in-out infinite;
+}
 
-@media (max-width: 950px) {
-  .hero {
-    padding: 100px 6%;
+.orb_scene::before {
+  content: "";
+  position: absolute;
+  width: 82%;
+  height: 82%;
+  top: 9%;
+  left: 9%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 15, 35, 0.22) 0%,
+    rgba(180, 0, 25, 0.13) 35%,
+    rgba(90, 0, 15, 0.07) 55%,
+    transparent 75%
+  );
+  filter: blur(48px);
+  opacity: 0.85;
+  z-index: -1;
+  pointer-events: none;
+  animation: orbGlow 6s ease-in-out infinite alternate;
+}
+
+.orb_canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  background: transparent;
+  cursor: crosshair;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+
+  filter:
+    drop-shadow(0 0 12px rgba(255, 0, 35, 0.12))
+    drop-shadow(0 0 30px rgba(180, 0, 25, 0.08));
+}
+
+/* =========================
+   ORB ANIMATIONS
+========================= */
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0);
   }
 
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+@keyframes orbGlow {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================
+   RESPONSIVE 950px
+========================= */
+
+@media (max-width: 950px) {
   .hero_container {
     flex-direction: column-reverse;
-    text-align: center;
-
-    gap: 40px;
+    justify-content: center;
+    gap: 25px;
+    padding: 120px 7% 70px;
   }
 
   .hero_info {
     width: 100%;
-    max-width: 700px;
+    max-width: 680px;
+    align-items: center;
+    text-align: center;
   }
 
-  .hero_info h1 {
-    font-size: 2.5rem;
+  .hero_eyebrow {
+    justify-content: center;
   }
 
-  .hero_info p {
-    max-width: 100%;
+  .hero_name {
+    text-align: center;
+  }
+
+  .name_accent {
     margin-left: auto;
     margin-right: auto;
   }
 
-  .hero_img {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .social_icons,
-  .hero_btns {
-    justify-content: center;
-  }
-}
-
-/* ===============================
-   MOBILE
-================================= */
-
-@media (max-width: 600px) {
-  .hero {
-    min-height: 100svh;
-    padding: 90px 6% 70px;
-  }
-
-  .hero_container {
-    gap: 30px;
-  }
-
-  .hero_info h1 {
-    font-size: 2rem;
-    line-height: 1.15;
-    margin-bottom: 20px;
-  }
-
   .hero_info h2 {
-    font-size: 18px;
-    margin-bottom: 14px;
+    text-align: center;
   }
 
-  .hero_info p {
-    font-size: 14px;
-    line-height: 1.65;
-    margin-bottom: 24px;
+  .hero_description,
+  .hero_quote {
+    text-align: center;
   }
 
-  .glitch {
-    min-width: 220px;
+  .hero_quote {
+    border-left: none;
+    padding-left: 0;
   }
 
   .social_icons {
-    gap: 18px;
-    margin: 28px 0;
+    justify-content: center;
   }
 
-  .social_icons i {
-    width: 42px;
-    height: 42px;
-    font-size: 18px;
+  .hero_img {
+    width: 100%;
+    max-width: 490px;
   }
 
-  .hero_btns {
-    gap: 15px;
-  }
-
-  .hero_btns button {
-    font-size: 13px;
-    padding: 10px 18px;
+  .orb_scene {
+    width: min(100%, 440px);
   }
 }
 
-/* ===============================
-   SMALL MOBILE
-================================= */
+/* =========================
+   RESPONSIVE 600px
+========================= */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 100vh;
+  }
+
+  .hero_container {
+    padding: 105px 6% 55px;
+    gap: 25px;
+  }
+
+  .hero_eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+
+  .hero_name {
+    font-size: clamp(34px, 9vw, 48px);
+    letter-spacing: -1.5px;
+  }
+
+  .name_accent {
+    width: 58px;
+    margin-top: 17px;
+    margin-bottom: 16px;
+  }
+
+  .hero_info h2 {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  .hero_description {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .hero_quote {
+    font-size: 12px;
+    margin-bottom: 24px;
+  }
+
+  .social_icons {
+    gap: 11px;
+    margin-bottom: 25px;
+  }
+
+  .social_icons a {
+    width: 39px;
+    height: 39px;
+    font-size: 15px;
+  }
+
+  .hero_btns {
+    gap: 10px;
+  }
+
+  .hero_btns button {
+    min-width: 125px;
+    padding: 12px 15px;
+    font-size: 12px;
+  }
+
+  .hero_img {
+    max-width: 380px;
+  }
+
+  .orb_scene {
+    width: min(100%, 360px);
+  }
+}
+
+/* =========================
+   RESPONSIVE 400px
+========================= */
 
 @media (max-width: 400px) {
-  .hero {
+  .hero_container {
     padding-left: 5%;
     padding-right: 5%;
   }
 
-  .hero_info h1 {
-    font-size: 1.8rem;
+  .hero_name {
+    font-size: 34px;
   }
 
   .hero_info h2 {
-    font-size: 17px;
+    font-size: 12px;
   }
 
-  .hero_info p {
-    font-size: 13.5px;
-  }
-
-  .glitch {
-    min-width: 200px;
-  }
-
-  .social_icons {
-    gap: 14px;
+  .hero_description {
+    font-size: 12px;
   }
 
   .hero_btns {
-    gap: 12px;
+    gap: 8px;
   }
 
   .hero_btns button {
-    padding: 9px 15px;
+    min-width: 115px;
+    padding: 11px 12px;
+    font-size: 11px;
+  }
+
+  .orb_scene {
+    width: min(100%, 320px);
   }
 }
 
-/* ===============================
-   EXTRA SMALL MOBILE
-================================= */
+/* =========================
+   RESPONSIVE 360px
+========================= */
 
 @media (max-width: 360px) {
-  .hero {
-    padding-top: 80px;
-    padding-bottom: 60px;
+  .hero_name {
+    font-size: 30px;
   }
 
-  .hero_info h1 {
-    font-size: 1.65rem;
-  }
-
-  .hero_info h2 {
-    font-size: 16px;
-  }
-
-  .hero_info p {
-    font-size: 13px;
-  }
-
-  .glitch {
-    min-width: 180px;
-  }
-
-  .social_icons i {
-    width: 40px;
-    height: 40px;
-    font-size: 17px;
+  .hero_eyebrow {
+    font-size: 9px;
   }
 
   .hero_btns {
@@ -562,32 +804,258 @@
     width: 100%;
   }
 
+  .hero_btns a {
+    width: 100%;
+  }
+
   .hero_btns button {
     width: 100%;
-    max-width: 220px;
+  }
+
+  .orb_scene {
+    width: min(100%, 290px);
   }
 }
 
-/* ===============================
+/* =========================
    REDUCED MOTION
-================================= */
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero {
+  .orb_scene,
+  .orb_scene::before {
     animation: none;
   }
 
-  .glitch {
-    animation: none;
-  }
-
-  .glitch::before,
-  .glitch::after {
-    animation: none;
-  }
-
+  .social_icons a,
   .social_icons i,
   .hero_btns button {
     transition: none;
   }
+}
+
+/* =========================
+   LIGHT MODE
+========================= */
+
+/* HERO BACKGROUND */
+
+:global(html[data-theme="light"]) .hero {
+  background:
+    radial-gradient(
+      circle at 78% 48%,
+      rgba(255, 0, 30, 0.09),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 8% 90%,
+      rgba(255, 0, 30, 0.06),
+      transparent 35%
+    ),
+    #ffffff;
+}
+
+/* BACKGROUND GRID */
+
+:global(html[data-theme="light"]) .hero::before {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+}
+
+/* AMBIENT BACKGROUND */
+
+:global(html[data-theme="light"]) .hero::after {
+  background: rgba(255, 0, 30, 0.07);
+}
+
+/* LEFT CONTENT */
+
+:global(html[data-theme="light"]) .hero_name {
+  color: #171717;
+  text-shadow: 0 0 30px rgba(0, 0, 0, 0.035);
+}
+
+:global(html[data-theme="light"]) .hero_info h2 {
+  color: #292929;
+}
+
+:global(html[data-theme="light"]) .hero_description {
+  color: #666670;
+}
+
+:global(html[data-theme="light"]) .hero_quote {
+  color: #777783;
+}
+
+/* SOCIAL ICONS */
+
+:global(html[data-theme="light"]) .social_icons a {
+  color: #454550;
+  border-color: rgba(0, 0, 0, 0.12);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(245, 245, 245, 0.65) 45%,
+      rgba(255, 20, 45, 0.045)
+    ),
+    rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.04),
+    0 5px 15px rgba(0, 0, 0, 0.06),
+    0 0 12px rgba(255, 20, 45, 0.025);
+}
+
+:global(html[data-theme="light"]) .social_icons a::before {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.8),
+    transparent 35%,
+    transparent 65%,
+    rgba(255, 40, 60, 0.07)
+  );
+}
+
+:global(html[data-theme="light"]) .social_icons a::after {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.018) 0px,
+    rgba(0, 0, 0, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+:global(html[data-theme="light"]) .social_icons a:hover {
+  color: #e60025;
+  border-color: rgba(255, 40, 60, 0.4);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 1),
+      rgba(250, 245, 246, 0.9) 45%,
+      rgba(255, 20, 45, 0.09)
+    ),
+    rgba(255, 255, 255, 0.95);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.025),
+    0 5px 18px rgba(0, 0, 0, 0.08),
+    0 0 16px rgba(255, 25, 50, 0.08);
+}
+
+/* BUTTONS */
+
+:global(html[data-theme="light"]) .hero_btns button::after {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.015) 0px,
+    rgba(0, 0, 0, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* HIRE ME */
+
+:global(html[data-theme="light"]) .hero_btns a:first-child button {
+  color: #ffffff;
+}
+
+/* EXPLORE PROJECTS */
+
+:global(html[data-theme="light"]) .hero_btns a:last-child button {
+  color: #333333;
+
+  border-color: rgba(0, 0, 0, 0.13);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(245, 245, 245, 0.7) 48%,
+      rgba(255, 30, 50, 0.035)
+    ),
+    rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.04),
+    0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+:global(html[data-theme="light"]) .hero_btns a:last-child button:hover {
+  color: #e60025;
+
+  border-color: rgba(255, 55, 75, 0.4);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 1),
+      rgba(250, 245, 246, 0.9) 48%,
+      rgba(255, 30, 50, 0.08)
+    ),
+    rgba(255, 255, 255, 0.95);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.025),
+    0 6px 18px rgba(0, 0, 0, 0.08),
+    0 0 16px rgba(255, 25, 50, 0.08);
+}
+
+/* ORB GLOW */
+
+:global(html[data-theme="light"]) .orb_scene::before {
+  background: radial-gradient(
+    circle,
+    rgba(255, 15, 35, 0.16) 0%,
+    rgba(180, 0, 25, 0.09) 35%,
+    rgba(90, 0, 15, 0.035) 55%,
+    transparent 75%
+  );
+}
+
+:global(html[data-theme="light"]) .orb_canvas {
+  filter:
+    drop-shadow(0 0 12px rgba(255, 0, 35, 0.09))
+    drop-shadow(0 0 30px rgba(180, 0, 25, 0.055));
+}
+
+/* =========================
+   SMOOTH THEME TRANSITION
+========================= */
+
+.hero,
+.hero_info,
+.hero_name,
+.hero_info h2,
+.hero_description,
+.hero_quote,
+.social_icons a,
+.social_icons i,
+.hero_btns button {
+  transition:
+    background-color 0.65s ease,
+    background 0.65s ease,
+    color 0.65s ease,
+    border-color 0.65s ease,
+    box-shadow 0.65s ease,
+    text-shadow 0.65s ease;
+}
+
+.hero::before,
+.hero::after,
+.social_icons a::before,
+.social_icons a::after {
+  transition:
+    background 0.65s ease,
+    opacity 0.65s ease;
 }

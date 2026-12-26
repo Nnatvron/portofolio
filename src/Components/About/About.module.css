@@ -1,420 +1,1105 @@
-/* ==============================
-   ABOUT SECTION - Glass Style
-   ============================== */
+
+/* =========================================================
+   ABOUT SECTION — CINEMATIC DEVELOPER PROFILE
+========================================================= */
 
 .about_section {
+  position: relative;
+  isolation: isolate;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   width: 100%;
   min-height: 100vh;
-  padding: 100px 0;
-  position: relative;
-  z-index: 1;
 
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  padding: 110px 0 90px;
 
-  background:
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.08) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      rgba(255, 255, 255, 0.08) 1px,
-      transparent 1px
-    ),
-    radial-gradient(
-      125% 125% at 50% 120%,
-      #ff0000 1%,
-      #000000 70%
-    ),
-    #000;
-
-  background-size:
-    40px 40px,
-    40px 40px,
-    100% 100%,
-    cover;
-
-  background-repeat: repeat;
-  background-position: center;
-}
-
-
-/* ==============================
-   CONTAINER
-   ============================== */
-
-.about {
-  max-width: 1200px;
-  width: 100%;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  flex-direction: row;
-  flex-wrap: wrap;
-
-  gap: 60px;
-  padding: 0 8%;
-
-  box-sizing: border-box;
+  overflow: hidden;
 
   font-family: "Poppins", sans-serif;
   color: #fff;
+
+  background:
+    radial-gradient(
+      ellipse 65% 85% at 85% 65%,
+      rgba(170, 0, 15, 0.42),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 80% 65% at 50% 110%,
+      rgba(255, 0, 20, 0.28),
+      transparent 75%
+    ),
+    #050505;
 }
 
+/* =========================================================
+   BACKGROUND GRID
+========================================================= */
 
-/* ==============================
-   IMAGE STYLING
-   ============================== */
+.about_section::before {
+  content: "";
 
-.about_img {
-  width: 380px;
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 42px 42px;
+
+  pointer-events: none;
+
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5),
+    #000 35%,
+    #000 85%,
+    transparent
+  );
+}
+
+/* =========================================================
+   AMBIENT RED LIGHT
+========================================================= */
+
+.about_section::after {
+  content: "";
+
+  position: absolute;
+
+  width: 650px;
+  height: 650px;
+
+  right: -180px;
+  top: 5%;
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  background: rgba(255, 0, 25, 0.13);
+
+  filter: blur(130px);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.about {
   position: relative;
-  flex-shrink: 0;
-}
 
-.about_img img {
-  display: block;
   width: 100%;
-  height: auto;
+  max-width: 1450px;
 
-  border: 2px solid var(--main-color);
-  border-radius: 16px;
+  min-height: 650px;
 
-  box-shadow:
-    0 0 25px rgba(255, 76, 76, 0.25);
+  margin: 0 auto;
+  padding: 0 7%;
 
-  transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
+  display: grid;
 
-  cursor: pointer;
-}
+  grid-template-columns: 0.95fr 1.05fr;
 
-.about_img img:hover {
-  transform: scale(1.08) translateY(-8px);
+  align-items: center;
 
-  box-shadow:
-    0 10px 30px rgba(255, 76, 76, 0.45);
-}
+  gap: 35px;
 
-
-/* ==============================
-   TEXT INFO
-   ============================== */
-
-.about_info {
-  width: 50%;
-  text-align: left;
-  color: #fff;
   box-sizing: border-box;
 }
 
-.about_info h2 {
-  font-size: 48px;
-  font-weight: 700;
-  line-height: 1.15;
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
 
-  color: var(--main-color);
+.about_info {
+  position: relative;
+  z-index: 3;
 
-  margin: 0 0 12px;
+  width: 100%;
+  max-width: 610px;
 
-  text-shadow:
-    0 0 12px rgba(255, 76, 76, 0.6);
+  text-align: left;
+  color: #fff;
+
+  box-sizing: border-box;
 }
 
-.about_info h3 {
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1.4;
+/* =========================================================
+   EYEBROW
+========================================================= */
 
+.about_eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 28px;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 3px;
+}
+
+.eyebrow_line {
+  display: block;
+
+  width: 35px;
+  height: 2px;
+
+  background: #ff3131;
+
+  box-shadow: 0 0 12px rgba(255, 49, 49, 0.8);
+}
+
+/* =========================================================
+   MAIN HEADLINE
+========================================================= */
+
+.about_title {
   margin: 0 0 25px;
 
-  color: rgba(255, 255, 255, 0.9);
-}
+  font-size: clamp(38px, 4.1vw, 60px);
 
-.about_info h3 span {
-  border-bottom: 2px solid var(--main-color);
-}
+  font-weight: 700;
+  line-height: 1.08;
 
-.about_info p {
-  font-size: 16px;
-  line-height: 1.7;
-
-  color: rgba(255, 255, 255, 0.85);
-
-  margin: 0 0 35px;
-
-  text-align: justify;
-}
-
-
-/* ==============================
-   LIQUID GLASS BUTTON
-   ============================== */
-
-.about_info button {
-  position: relative;
-
-  padding: 14px 28px;
-
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-
-  border-radius: 50px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  letter-spacing: -2px;
 
   color: #fff;
 
-  background: rgba(255, 255, 255, 0.08);
+  text-shadow:
+    0 4px 25px rgba(0, 0, 0, 0.4);
+}
 
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+.about_title span {
+  color: #ff4545;
+
+  text-shadow:
+    0 0 25px rgba(255, 35, 35, 0.35);
+}
+
+/* =========================================================
+   NAME & PROFESSION
+========================================================= */
+
+.about_name {
+  margin: 0 0 18px;
+
+  font-size: 19px;
+  font-weight: 400;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  letter-spacing: 0.2px;
+}
+
+.about_name span {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.about_description {
+  max-width: 520px;
+
+  margin: 0 0 32px;
+
+  font-size: 14px;
+  line-height: 1.9;
+
+  font-weight: 400;
+
+  color: rgba(255, 255, 255, 0.68);
+
+  text-align: left;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.about_actions {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  margin-bottom: 42px;
+}
+
+.download_button,
+.explore_button {
+  position: relative;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 13px;
+
+  min-height: 48px;
+
+  padding: 0 25px;
+
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
 
   cursor: pointer;
 
   overflow: hidden;
 
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    0 10px 25px rgba(0, 0, 0, 0.4);
-
   transition:
-    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
     box-shadow 0.3s ease,
-    background 0.3s ease;
+    color 0.3s ease;
 }
 
+.download_button span,
+.explore_button span {
+  font-size: 17px;
 
-/* ==============================
-   LIQUID HIGHLIGHT
-   ============================== */
+  transition: transform 0.3s ease;
+}
 
-.about_info button::before {
+.download_button:hover span,
+.explore_button:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* PRIMARY BUTTON */
+
+.download_button {
+  color: #fff;
+
+  background: #ff3434;
+
+  border: 1px solid #ff3434;
+
+  box-shadow:
+    0 0 18px rgba(255, 40, 40, 0.25);
+}
+
+.download_button::before {
   content: "";
 
   position: absolute;
 
-  top: -50%;
+  top: -100%;
   left: -60%;
 
-  width: 200%;
-  height: 200%;
-
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
+  width: 45%;
+  height: 300%;
 
   transform: rotate(25deg);
 
-  transition: 0.6s;
+  background: rgba(255, 255, 255, 0.3);
+
+  transition: left 0.65s ease;
 }
 
-.about_info button:hover::before {
-  left: 120%;
+.download_button:hover::before {
+  left: 130%;
 }
 
-
-/* ==============================
-   BUTTON HOVER
-   ============================== */
-
-.about_info button:hover {
-  transform: translateY(-4px) scale(1.05);
-
-  background: rgba(255, 255, 255, 0.15);
+.download_button:hover {
+  background: #ff4c4c;
 
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
-    0 15px 35px rgba(255, 0, 0, 0.25);
+    0 0 28px rgba(255, 40, 40, 0.5);
 }
 
+/* SECONDARY BUTTON */
 
-/* ==============================
+.explore_button {
+  color: #fff;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(255, 255, 255, 0.4);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.explore_button:hover {
+  background: rgba(255, 255, 255, 0.1);
+
+  border-color: #ff4545;
+
+  box-shadow:
+    0 0 20px rgba(255, 35, 35, 0.15);
+}
+
+/* =========================================================
+   BOTTOM META INFORMATION
+========================================================= */
+
+.about_meta {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 13px;
+
+  color: rgba(255, 255, 255, 0.4);
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 1.7px;
+}
+
+.meta_separator {
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #ff4545;
+
+  box-shadow: 0 0 8px #ff4545;
+}
+
+/* =========================================================
+   RIGHT PORTRAIT AREA
+========================================================= */
+
+.about_img {
+  position: relative;
+
+  width: 100%;
+  height: 620px;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  isolation: isolate;
+}
+
+/* =========================================================
+   PORTRAIT FRAME
+========================================================= */
+
+.portrait_frame {
+  position: relative;
+
+  width: 100%;
+  max-width: 550px;
+
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  overflow: hidden;
+
+  isolation: isolate;
+}
+
+/* =========================================================
+   BACKGROUND GRID INSIDE PORTRAIT
+========================================================= */
+
+.portrait_grid {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -2;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.055) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 20%,
+    #000 85%,
+    transparent
+  );
+}
+
+/* =========================================================
+   RED PORTRAIT LIGHT
+========================================================= */
+
+.portrait_glow {
+  position: absolute;
+
+  width: 85%;
+  height: 65%;
+
+  bottom: 5%;
+
+  z-index: -1;
+
+  border-radius: 50%;
+
+  background: rgba(255, 0, 25, 0.24);
+
+  filter: blur(95px);
+
+  animation: portraitGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes portraitGlow {
+  from {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* =========================================================
+   TEMPORARY PORTRAIT PLACEHOLDER
+========================================================= */
+
+.portrait_placeholder {
+  position: relative;
+
+  width: 78%;
+  height: 78%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px dashed rgba(255, 90, 90, 0.4);
+
+  border-radius: 15px 15px 0 0;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.01)
+    );
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  box-shadow:
+    inset 0 0 50px rgba(255, 40, 40, 0.035),
+    0 0 45px rgba(255, 0, 25, 0.08);
+}
+
+.placeholder_content {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 13px;
+
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.placeholder_number {
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 4px;
+
+  color: #ff5555;
+}
+
+.placeholder_icon {
+  position: relative;
+
+  width: 100px;
+  height: 100px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid rgba(255, 70, 70, 0.25);
+
+  border-radius: 50%;
+
+  background: rgba(255, 40, 40, 0.035);
+}
+
+.placeholder_icon span:first-child {
+  position: absolute;
+
+  top: 22px;
+
+  width: 26px;
+  height: 26px;
+
+  border: 1px solid rgba(255, 90, 90, 0.6);
+
+  border-radius: 50%;
+}
+
+.placeholder_icon span:last-child {
+  position: absolute;
+
+  bottom: 18px;
+
+  width: 48px;
+  height: 25px;
+
+  border: 1px solid rgba(255, 90, 90, 0.6);
+
+  border-radius: 30px 30px 10px 10px;
+}
+
+.placeholder_content p {
+  margin: 5px 0 0;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 4px;
+
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.placeholder_content small {
+  font-size: 8px;
+
+  letter-spacing: 1.5px;
+
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================================
+   PORTRAIT LABEL
+========================================================= */
+
+.portrait_label {
+  position: absolute;
+
+  bottom: 25px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 10px 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 50px;
+
+  background: rgba(10, 10, 10, 0.7);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  color: rgba(255, 255, 255, 0.7);
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 1.5px;
+
+  white-space: nowrap;
+}
+
+.portrait_status {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ff3434;
+
+  box-shadow:
+    0 0 10px #ff3434;
+}
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1500px) {
+  .about {
+    max-width: 1550px;
+  }
+
+  .about_img {
+    height: 700px;
+  }
+
+  .about_title {
+    font-size: 65px;
+  }
+}
+
+/* =========================================================
    TABLET
-   ============================== */
+========================================================= */
 
 @media (max-width: 950px) {
   .about_section {
-    padding: 90px 0;
+    min-height: auto;
+
+    padding: 120px 0 80px;
   }
 
   .about {
-    flex-direction: column;
-    justify-content: center;
-    gap: 40px;
-    padding: 0 6%;
-  }
+    grid-template-columns: 1fr;
 
-  .about_img {
-    width: 75%;
-    max-width: 320px;
+    gap: 35px;
+
+    padding: 0 8%;
   }
 
   .about_info {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    max-width: 720px;
 
-    text-align: center;
-  }
-
-  .about_info h2,
-  .about_info h3,
-  .about_info p {
-    text-align: center;
-  }
-
-  .about_info p {
-    max-width: 750px;
-  }
-
-  .about_info button {
     margin: 0 auto;
+  }
+
+  .about_title {
+    font-size: clamp(42px, 7vw, 58px);
+  }
+
+  .about_img {
+    height: 520px;
+
+    max-width: 600px;
+
+    margin: 0 auto;
+  }
+
+  .portrait_frame {
+    max-width: 500px;
+  }
+
+  .portrait_placeholder {
+    width: 75%;
+    height: 85%;
   }
 }
 
-
-/* ==============================
+/* =========================================================
    MOBILE
-   ============================== */
+========================================================= */
 
 @media (max-width: 550px) {
   .about_section {
-    min-height: auto;
-    padding: 75px 0;
+    padding: 100px 0 65px;
   }
 
   .about {
-    gap: 32px;
-    padding: 0 20px;
+    gap: 25px;
+
+    padding: 0 22px;
   }
 
-  .about_img {
-    width: 85%;
-    max-width: 300px;
+  .about_eyebrow {
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 22px;
   }
 
-  .about_img img {
-    border-radius: 14px;
+  .eyebrow_line {
+    width: 25px;
   }
 
-  .about_info {
-    width: 100%;
-  }
+  .about_title {
+    font-size: clamp(34px, 9vw, 45px);
 
-  .about_info h2 {
-    font-size: 34px;
-    line-height: 1.2;
-    margin-bottom: 10px;
-  }
+    letter-spacing: -1.5px;
 
-  .about_info h3 {
-    font-size: 18px;
-    line-height: 1.5;
+    line-height: 1.12;
+
     margin-bottom: 20px;
   }
 
-  .about_info p {
-    font-size: 14px;
-    line-height: 1.75;
-    margin-bottom: 28px;
-    text-align: center;
+  .about_name {
+    font-size: 16px;
+
+    margin-bottom: 14px;
   }
 
-  .about_info button {
-    padding: 11px 20px;
+  .about_description {
     font-size: 13px;
+
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+  }
+
+  .about_actions {
+    gap: 10px;
+
+    margin-bottom: 30px;
+  }
+
+  .download_button,
+  .explore_button {
+    min-height: 44px;
+
+    padding: 0 17px;
+
+    font-size: 11px;
+  }
+
+  .about_meta {
+    font-size: 8px;
+
+    gap: 9px;
+
+    letter-spacing: 1px;
+  }
+
+  .about_img {
+    height: 420px;
+  }
+
+  .portrait_placeholder {
+    width: 85%;
+    height: 88%;
+  }
+
+  .portrait_label {
+    bottom: 18px;
+
+    font-size: 8px;
   }
 }
 
-
-/* ==============================
+/* =========================================================
    SMALL MOBILE
-   ============================== */
+========================================================= */
 
 @media (max-width: 400px) {
-  .about_section {
-    padding: 65px 0;
+  .about {
+    padding: 0 17px;
   }
 
-  .about {
-    gap: 28px;
-    padding: 0 16px;
+  .about_title {
+    font-size: 32px;
+  }
+
+  .about_description {
+    font-size: 12px;
+  }
+
+  .about_actions {
+    gap: 8px;
+  }
+
+  .download_button,
+  .explore_button {
+    padding: 0 13px;
+
+    font-size: 10px;
   }
 
   .about_img {
-    width: 88%;
-    max-width: 270px;
+    height: 360px;
   }
 
-  .about_info h2 {
-    font-size: 30px;
+  .placeholder_icon {
+    width: 80px;
+    height: 80px;
   }
 
-  .about_info h3 {
-    font-size: 16px;
-    line-height: 1.45;
+  .placeholder_icon span:first-child {
+    top: 16px;
+
+    width: 22px;
+    height: 22px;
   }
 
-  .about_info p {
-    font-size: 13px;
-    line-height: 1.7;
-  }
+  .placeholder_icon span:last-child {
+    bottom: 14px;
 
-  .about_info button {
-    padding: 10px 18px;
-    font-size: 12px;
+    width: 40px;
+    height: 21px;
   }
 }
 
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
 
-/* ==============================
-   VERY SMALL MOBILE
-   ============================== */
-
-@media (max-width: 360px) {
-  .about_section {
-    padding: 55px 0;
+@media (prefers-reduced-motion: reduce) {
+  .portrait_glow {
+    animation: none;
   }
 
+  .download_button,
+  .explore_button,
+  .download_button span,
+  .explore_button span {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   ABOUT SECTION — LIGHT MODE
+   HANYA MENGUBAH WARNA, BUKAN DESAIN
+========================================================= */
+
+:global(html[data-theme="light"]) .about_section {
+  color: #171717;
+
+  background:
+    radial-gradient(
+      ellipse 65% 85% at 85% 65%,
+      rgba(220, 0, 20, 0.12),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 80% 65% at 50% 110%,
+      rgba(255, 0, 20, 0.09),
+      transparent 75%
+    ),
+    #ffffff;
+}
+
+/* BACKGROUND GRID */
+
+:global(html[data-theme="light"]) .about_section::before {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.045) 1px,
+      transparent 1px
+    );
+}
+
+/* LEFT CONTENT */
+
+:global(html[data-theme="light"]) .about_info {
+  color: #171717;
+}
+
+:global(html[data-theme="light"]) .about_eyebrow {
+  color: rgba(0, 0, 0, 0.58);
+}
+
+:global(html[data-theme="light"]) .about_title {
+  color: #171717;
+
+  text-shadow:
+    0 4px 25px rgba(0, 0, 0, 0.06);
+}
+
+:global(html[data-theme="light"]) .about_name {
+  color: rgba(0, 0, 0, 0.68);
+}
+
+:global(html[data-theme="light"]) .about_name span {
+  color: #171717;
+}
+
+:global(html[data-theme="light"]) .about_description {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+/* SECONDARY BUTTON */
+
+:global(html[data-theme="light"]) .explore_button {
+  color: #171717;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+:global(html[data-theme="light"]) .explore_button:hover {
+  background: rgba(255, 255, 255, 0.85);
+
+  border-color: #ff4545;
+}
+
+/* META INFORMATION */
+
+:global(html[data-theme="light"]) .about_meta {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* PORTRAIT GRID */
+
+:global(html[data-theme="light"]) .portrait_grid {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.045) 1px,
+      transparent 1px
+    );
+}
+
+/* PORTRAIT PLACEHOLDER */
+
+:global(html[data-theme="light"]) .portrait_placeholder {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.8),
+      rgba(245, 245, 245, 0.55)
+    );
+
+  box-shadow:
+    inset 0 0 50px rgba(255, 40, 40, 0.025),
+    0 0 45px rgba(255, 0, 25, 0.06);
+}
+
+:global(html[data-theme="light"]) .placeholder_content {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+:global(html[data-theme="light"]) .placeholder_content p {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+:global(html[data-theme="light"]) .placeholder_content small {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* PORTRAIT LABEL */
+
+:global(html[data-theme="light"]) .portrait_label {
+  color: rgba(0, 0, 0, 0.72);
+
+  background: rgba(255, 255, 255, 0.78);
+
+  border-color: rgba(0, 0, 0, 0.12);
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+/* =========================================================
+   SMOOTH DARK / LIGHT THEME TRANSITION
+========================================================= */
+
+.about_section,
+.about_info,
+.about_title,
+.about_name,
+.about_description,
+.about_eyebrow,
+.about_meta,
+.explore_button,
+.portrait_placeholder,
+.placeholder_content,
+.placeholder_content p,
+.placeholder_content small,
+.portrait_label {
+  transition:
+    background-color 0.65s ease,
+    background 0.65s ease,
+    color 0.65s ease,
+    border-color 0.65s ease,
+    box-shadow 0.65s ease,
+    text-shadow 0.65s ease;
+}
+
+.about_section::before {
+  transition: opacity 0.65s ease;
+}
+
+.about_section::after {
+  transition: background 0.65s ease;
+}
+
+.portrait_grid {
+  transition: opacity 0.65s ease;
+}
+
+/* =========================================================
+   MOBILE — PORTRAIT ABOVE ABOUT CONTENT
+========================================================= */
+
+@media (max-width: 550px) {
   .about {
-    padding: 0 14px;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
   }
 
   .about_img {
-    width: 92%;
-    max-width: 245px;
+    order: -1;
+    width: 100%;
+    margin: 0 auto;
   }
 
-  .about_info h2 {
-    font-size: 27px;
+  .about_info {
+    order: 1;
+    width: 100%;
   }
+}
+/* =========================================
+   AOS ITEM REVEAL
+========================================= */
 
-  .about_info h3 {
-    font-size: 15px;
-  }
+.about_section [data-aos] {
+  will-change: opacity, transform;
+}
 
-  .about_info p {
-    font-size: 12.5px;
-    line-height: 1.65;
-  }
+/* Hindari item yang belum muncul menerima klik */
+.about_section [data-aos]:not(.aos-animate) {
+  pointer-events: none;
+}
 
-  .about_info button {
-    padding: 9px 16px;
-    font-size: 12px;
-  }
+.about_section [data-aos].aos-animate {
+  pointer-events: auto;
 }

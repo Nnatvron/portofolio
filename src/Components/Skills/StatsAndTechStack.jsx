@@ -1,3 +1,4 @@
+
 import React, { useEffect } from "react";
 
 import "./../Skills/StatsAndTechStack.css";
@@ -11,36 +12,33 @@ import LogoLoop from "../LogoLoop/LogoLoop";
    STAT CARD
 ================================= */
 
-const StatCard = ({
-  number,
-  label,
-  icon,
-  delay,
-}) => {
+const StatCard = ({ number, label, icon, delay, index }) => {
   return (
     <div
-      className="stat-card glass-card"
-      style={{
-        animationDelay: `${delay}s`,
-      }}
+      className="stat-card"
       data-aos="zoom-in-up"
-      data-aos-delay={delay * 1000}
+      data-aos-delay={delay}
     >
-      <span
-        className="glass-highlight"
-        aria-hidden="true"
-      />
+      <div className="stat-card-top">
+        <span className="stat-index">
+          0{index + 1}
+        </span>
 
-      <span
-        className="glass-border"
-        aria-hidden="true"
-      />
+        <span className="stat-icon">
+          {icon}
+        </span>
+      </div>
 
-      <div className="stat-icon">{icon}</div>
+      <div className="stat-number">
+        {number}
+      </div>
 
-      <div className="stat-number">{number}</div>
+      <div className="stat-label">
+        {label}
+      </div>
 
-      <div className="stat-label">{label}</div>
+      <div className="stat-card-line" />
+      <div className="stat-card-glow" />
     </div>
   );
 };
@@ -50,17 +48,13 @@ const StatCard = ({
 ================================= */
 
 function StatsAndTechStack() {
-  /* ================================
-     AOS
-  ================================= */
-
   useEffect(() => {
     AOS.init({
-      duration: 1500,
+      duration: 1000,
       easing: "ease-out-cubic",
       once: false,
       mirror: true,
-      offset: 150,
+      offset: 100,
       anchorPlacement: "top-bottom",
     });
 
@@ -78,17 +72,17 @@ function StatsAndTechStack() {
       icon: "🏆",
     },
     {
-      number: "5+",
+      number: "9+",
       label: "PROJECTS",
       icon: "💼",
     },
     {
-      number: "2+",
+      number: "3+",
       label: "YEARS EXP",
       icon: "⚡",
     },
     {
-      number: "2+",
+      number: "9+",
       label: "CLIENTS",
       icon: "👥",
     },
@@ -145,39 +139,42 @@ function StatsAndTechStack() {
     },
   ];
 
-  /* ================================
-     RENDER
-  ================================= */
-
   return (
-    <div
-      className="fullscreen-container"
-      id="skills"
-    >
+    <div className="fullscreen-container" id="skills">
       <div className="enhanced-wrapper">
 
-        {/* ================= HEADER ================= */}
+        {/* JOURNEY HEADER */}
 
         <section className="section-header">
+          <span
+            className="section-eyebrow"
+            data-aos="fade-down"
+            data-aos-delay="100"
+          >
+            <span className="eyebrow-line" />
+            MY EXPERIENCE
+            <span className="eyebrow-line" />
+          </span>
+
           <h1
             className="section-title"
-            data-aos="fade-down"
+            data-aos="fade-up"
             data-aos-delay="200"
           >
-            My Journey In Numbers
+            My Journey In <span>Numbers.</span>
           </h1>
 
           <p
             className="section-subtitle"
-            data-aos="fade-down"
-            data-aos-delay="250"
+            data-aos="fade-up"
+            data-aos-delay="300"
           >
             Passionate developer with growing expertise
             in modern web technologies.
           </p>
         </section>
 
-        {/* ================= STATS ================= */}
+        {/* STATS */}
 
         <section className="stats-section">
           <div className="stats-container">
@@ -187,46 +184,99 @@ function StatsAndTechStack() {
                 number={stat.number}
                 label={stat.label}
                 icon={stat.icon}
-                delay={index * 0.2}
+                index={index}
+                delay={100 + index * 120}
               />
             ))}
           </div>
         </section>
 
-        {/* ================= TECH STACK TITLE ================= */}
+        {/* TECH STACK HEADER */}
 
         <section className="technical-skill-section">
+          <span
+            className="section-eyebrow"
+            data-aos="fade-down"
+            data-aos-delay="100"
+          >
+            <span className="eyebrow-line" />
+            TOOLS I WORK WITH
+            <span className="eyebrow-line" />
+          </span>
+
           <h3
             className="technical-skill-title"
-            data-aos="fade-down"
-            data-aos-delay="300"
+            data-aos="fade-up"
+            data-aos-delay="200"
           >
-            My Tech Stack
+            My Tech <span>Stack.</span>
           </h3>
 
           <p
             className="tech-subtitle"
-            data-aos="fade-down"
-            data-aos-delay="350"
+            data-aos="fade-up"
+            data-aos-delay="300"
           >
-            Tools & technologies I use
+            Technologies and tools behind my creative process.
           </p>
         </section>
 
-        {/* ================= TECH LOGO LOOP ================= */}
+        {/* TECH ECOSYSTEM */}
 
         <section className="tech-section">
-          <LogoLoop
-            logos={techLogos}
-            speed={25}
-            height={40}
-            gap={45}
-            pauseOnHover={true}
-            className="tech-logo-loop"
-          />
+          <div className="tech-stack-shell">
+
+            <div
+              className="tech-shell-top"
+              data-aos="fade-down"
+              data-aos-delay="150"
+            >
+              <div className="tech-shell-label">
+                <span className="tech-status-dot" />
+                TECHNOLOGY ECOSYSTEM
+              </div>
+
+              <span className="tech-shell-count">
+                11 TOOLS
+              </span>
+            </div>
+
+            <div
+              className="tech-logo-area"
+              data-aos="zoom-in"
+              data-aos-delay="250"
+            >
+              <LogoLoop
+                logos={techLogos}
+                speed={25}
+                height={40}
+                gap={45}
+                pauseOnHover={true}
+                fadeOut={true}
+                className="tech-logo-loop"
+              />
+            </div>
+
+            <div
+              className="tech-shell-bottom"
+              data-aos="fade-up"
+              data-aos-delay="350"
+            >
+              <span>DESIGN</span>
+
+              <span className="tech-bottom-divider" />
+
+              <span>DEVELOPMENT</span>
+
+              <span className="tech-bottom-divider" />
+
+              <span>DEPLOYMENT</span>
+            </div>
+
+          </div>
         </section>
 
-        {/* ================= FLOATING BACKGROUND ================= */}
+        {/* BACKGROUND ELEMENTS */}
 
         <div
           className="background-elements"

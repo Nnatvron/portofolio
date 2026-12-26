@@ -12,18 +12,18 @@ function Project() {
      AOS
   ========================= */
 
-  useEffect(() => {
-    AOS.init({
-      duration: 1500,
-      easing: "ease-out-cubic",
-      once: false,
-      mirror: true,
-      offset: 150,
-      anchorPlacement: "top-bottom",
-    });
+useEffect(() => {
+  AOS.init({
+    duration: 1000,
+    easing: "ease-out-cubic",
+    once: false,
+    mirror: true,
+    offset: 100,
+    anchorPlacement: "top-bottom",
+  });
 
-    AOS.refresh();
-  }, []);
+  AOS.refresh();
+}, []);
 
   return (
     <section

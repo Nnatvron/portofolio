@@ -1,198 +1,166 @@
-import React, { useEffect, useRef, useState } from "react";
+
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+
 import {
-  FaSpotify,
-  FaPlay,
-  FaPause,
-  FaStepForward,
-  FaStepBackward,
-} from "react-icons/fa";
+  Home,
+  Code2,
+  UserRound,
+  FolderGit2,
+  MessageCircle,
+  Sun,
+  Moon,
+} from "lucide-react";
+
 import styles from "./Nav.module.css";
+
+const navItems = [
+  { label: "Home", href: "#home", icon: Home },
+  { label: "Skills", href: "#skills", icon: Code2 },
+  { label: "About", href: "#about", icon: UserRound },
+  { label: "Project", href: "#service", icon: FolderGit2 },
+  { label: "Live Chat", href: "#contact", icon: MessageCircle },
+];
 
 export default function Nav() {
   const [active, setActive] = useState("#home");
   const [visible, setVisible] = useState(false);
-  const [spotifyOpen, setSpotifyOpen] = useState(false);
-  const [currentTrack, setCurrentTrack] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [time, setTime] = useState(new Date());
-  const [prevTime, setPrevTime] = useState(new Date());
 
-  const audioRef = useRef(null);
+  const [isLight, setIsLight] = useState(
+    () =>
+      typeof document !== "undefined" &&
+      document.documentElement.dataset.theme === "light"
+  );
 
-  const tracks = [
-    {
-      title: "Dave - Raindance (feat. Tems)",
-      src: "/music/Dave - Raindance (feat. Tems).mp3",
-    },
-    {
-      title: "Avicii - Levels",
-      src: "/music/Avicii - Levels.mp3",
-    },
-    {
-      title: "Calvin Harris - Outside ft. Ellie Goulding",
-      src: "/music/Calvin Harris - Outside ft. Ellie Goulding.mp3",
-    },
-    {
-      title: "CHRYSTAL - THE DAYS (NOTION REMIX).",
-      src: "/music/CHRYSTAL - THE DAYS (NOTION REMIX).mp3",
-    },
-    {
-      title: "DJ Snake ft. Justin Bieber - Let Me Love You",
-      src: "/music/DJ Snake ft. Justin Bieber - Let Me Love You.mp3",
-    },
-  ];
+  const [indicator, setIndicator] = useState({
+    x: 0,
+    y: 0,
+    width: 46,
+    height: 46,
+  });
 
-  const navItems = [
-    { label: "Home", href: "#home" },
-    { label: "Skills", href: "#skills" },
-    { label: "About", href: "#about" },
-    { label: "Project", href: "#service" },
-    { label: "Live Chat", href: "#contact" },
-  ];
+  const navRef = useRef(null);
 
-  /* ================= INITIAL LOAD ================= */
-
+  /* NAVBAR ENTRANCE */
   useEffect(() => {
-    setVisible(true);
+    const timer = setTimeout(() => setVisible(true), 150);
 
-    // Disable browser scroll restoration
-    if ("scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
-    }
-
-    // Remove hash supaya halaman tidak lompat ke section
-    if (window.location.hash) {
-      window.history.replaceState(
-        null,
-        "",
-        window.location.pathname + window.location.search
-      );
-    }
-
-    // Force scroll ke Home
-    const home = document.querySelector("#home");
-
-    if (home) {
-      home.scrollIntoView({
-        behavior: "instant",
-        block: "start",
-      });
-    }
-
-    setActive("#home");
+    return () => clearTimeout(timer);
   }, []);
 
-  /* ================= SCROLL ACTIVE SECTION ================= */
-
+  /* ACTIVE SECTION DETECTION */
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 160;
+      const marker = window.innerHeight * 0.4;
+      let currentSection = "#home";
 
       navItems.forEach((item) => {
         const section = document.querySelector(item.href);
 
         if (!section) return;
 
-        const offsetTop = section.offsetTop;
-        const height = section.offsetHeight;
-
-        if (
-          scrollPos >= offsetTop &&
-          scrollPos < offsetTop + height
-        ) {
-          setActive(item.href);
+        if (section.getBoundingClientRect().top <= marker) {
+          currentSection = item.href;
         }
       });
+
+      setActive(currentSection);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
-    const timeout = setTimeout(() => {
-      handleScroll();
-    }, 200);
+    handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      clearTimeout(timeout);
     };
   }, []);
 
-  /* ================= AUDIO ================= */
+  /* LIQUID INDICATOR POSITION */
+  useLayoutEffect(() => {
+    const nav = navRef.current;
 
-  useEffect(() => {
-    const audio = audioRef.current;
+    if (!nav) return;
 
-    if (!audio) return;
+    let frame;
 
-    if (isPlaying) {
-      audio.play().catch(() => {
-        setIsPlaying(false);
+    const updateIndicator = () => {
+      const activeItem = nav.querySelector(
+        `.${styles.active}`
+      );
+
+      if (!activeItem) return;
+
+      const navRect = nav.getBoundingClientRect();
+      const itemRect = activeItem.getBoundingClientRect();
+
+      const label = activeItem.querySelector(
+        `.${styles.navLabel}`
+      );
+
+      const labelRect = label?.getBoundingClientRect();
+
+      // Lebar merah mengikuti ikon + teks aktif.
+      // Posisi awal indikator tetap mengikuti posisi ikon.
+      const indicatorWidth = labelRect
+        ? labelRect.right - itemRect.left
+        : itemRect.width;
+
+      setIndicator({
+        x: itemRect.left - navRect.left,
+        y: itemRect.top - navRect.top,
+        width: indicatorWidth,
+        height: itemRect.height,
       });
-    } else {
-      audio.pause();
+    };
+
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateIndicator);
+    };
+
+    scheduleUpdate();
+
+    const activeItem = nav.querySelector(
+      `.${styles.active}`
+    );
+
+    const label = activeItem?.querySelector(
+      `.${styles.navLabel}`
+    );
+
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleUpdate)
+        : null;
+
+    observer?.observe(nav);
+
+    if (activeItem) {
+      observer?.observe(activeItem);
     }
-  }, [isPlaying, currentTrack]);
 
-  /* ================= CLOCK ================= */
+    if (label) {
+      observer?.observe(label);
+    }
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTime((currentTime) => {
-        setPrevTime(currentTime);
-        return new Date();
-      });
-    }, 1000);
+    window.addEventListener("resize", scheduleUpdate);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
 
-  /* ================= TIME FORMAT ================= */
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [active]);
 
-  const formatTwoDigits = (num) =>
-    num.toString().padStart(2, "0");
-
-  const hours = formatTwoDigits(time.getHours());
-  const minutes = formatTwoDigits(time.getMinutes());
-  const seconds = formatTwoDigits(time.getSeconds());
-
-  const prevHours = formatTwoDigits(prevTime.getHours());
-  const prevMinutes = formatTwoDigits(prevTime.getMinutes());
-  const prevSeconds = formatTwoDigits(prevTime.getSeconds());
-
-  /* ================= PLAYER CONTROLS ================= */
-
-  const togglePlay = (e) => {
-    e.stopPropagation();
-    setIsPlaying((prev) => !prev);
-  };
-
-  const nextTrack = (e) => {
-    e.stopPropagation();
-
-    setCurrentTrack(
-      (prev) => (prev + 1) % tracks.length
-    );
-
-    setIsPlaying(true);
-  };
-
-  const prevTrack = (e) => {
-    e.stopPropagation();
-
-    setCurrentTrack(
-      (prev) =>
-        prev === 0 ? tracks.length - 1 : prev - 1
-    );
-
-    setIsPlaying(true);
-  };
-
-  const toggleSpotify = () => {
-    setSpotifyOpen((prev) => !prev);
-  };
-
-  /* ================= SMOOTH SCROLL ================= */
-
+  /* NAVIGATION */
   const handleClick = (e, href) => {
     e.preventDefault();
 
@@ -200,179 +168,106 @@ export default function Nav() {
 
     if (!section) return;
 
+    setActive(href);
+
     section.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
 
-    // Update URL hash
     window.history.pushState(null, "", href);
-
-    setActive(href);
   };
 
-  /* ================= RENDER ================= */
+  /* THEME */
+  const toggleTheme = () => {
+    const nextTheme = !isLight;
+
+    setIsLight(nextTheme);
+
+    document.documentElement.dataset.theme = nextTheme
+      ? "light"
+      : "dark";
+  };
 
   return (
     <header
       className={`${styles.header} ${
-        visible ? styles.slideDown : ""
-      }`}
+        visible ? styles.slideIn : ""
+      } ${isLight ? styles.light : ""}`}
     >
-      <div className={styles.navWrapper}>
-
-        {/* Spotify Circle */}
-
-        <div
-          className={`${styles.leftCircle} ${
-            spotifyOpen ? styles.expanded : ""
-          }`}
-          onClick={toggleSpotify}
+      <div className={styles.sidebarWrapper}>
+        {/* THEME BUTTON */}
+        <button
+          type="button"
+          className={styles.themeButton}
+          onClick={toggleTheme}
+          aria-label={
+            isLight
+              ? "Switch to dark mode"
+              : "Switch to light mode"
+          }
+          title={isLight ? "Dark Mode" : "Light Mode"}
         >
-          <FaSpotify className={styles.spotifyIcon} />
-
-          {spotifyOpen && (
-            <div
-              className={styles.player}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className={styles.trackTitle}>
-                {tracks[currentTrack].title}
-              </div>
-
-              <div className={styles.controls}>
-                <FaStepBackward onClick={prevTrack} />
-
-                {isPlaying ? (
-                  <FaPause onClick={togglePlay} />
-                ) : (
-                  <FaPlay onClick={togglePlay} />
-                )}
-
-                <FaStepForward onClick={nextTrack} />
-              </div>
-
-              <audio
-                ref={audioRef}
-                src={tracks[currentTrack].src}
-                onEnded={() => {
-                  setCurrentTrack(
-                    (prev) => (prev + 1) % tracks.length
-                  );
-                  setIsPlaying(true);
-                }}
-              />
-            </div>
+          {isLight ? (
+            <Moon size={20} />
+          ) : (
+            <Sun size={20} />
           )}
-        </div>
+        </button>
 
-        {/* Navbar */}
+        {/* NAVIGATION */}
+        <nav
+          ref={navRef}
+          className={styles.pillNav}
+          aria-label="Main navigation"
+        >
+          {/* SHARED RED INDICATOR */}
+          <span
+            className={styles.liquidIndicator}
+            aria-hidden="true"
+            style={{
+              width: `${indicator.width}px`,
+              height: `${indicator.height}px`,
+              transform: `translate3d(${indicator.x}px, ${indicator.y}px, 0)`,
+            }}
+          />
 
-        <nav className={styles.pillNav}>
-          <span className={styles.navTitle}>
-            Natrxx.
-          </span>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = active === item.href;
 
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) =>
-                handleClick(e, item.href)
-              }
-              className={`${styles.pill} ${
-                active === item.href
-                  ? styles.active
-                  : ""
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) =>
+                  handleClick(e, item.href)
+                }
+                className={`${styles.navItem} ${
+                  isActive ? styles.active : ""
+                }`}
+                aria-label={item.label}
+                aria-current={
+                  isActive ? "page" : undefined
+                }
+                title={item.label}
+              >
+                {/* ICON */}
+                <span className={styles.iconWrapper}>
+                  <Icon
+                    size={21}
+                    strokeWidth={1.9}
+                  />
+                </span>
+
+                {/* LABEL */}
+                <span className={styles.navLabel}>
+                  {item.label}
+                </span>
+              </a>
+            );
+          })}
         </nav>
-
-        {/* Clock */}
-
-        <div className={styles.clockWrapper}>
-          <div className={styles.clockItem}>
-            <span
-              className={
-                hours[0] !== prevHours[0]
-                  ? styles.roll
-                  : ""
-              }
-            >
-              {hours[0]}
-            </span>
-
-            <span
-              className={
-                hours[1] !== prevHours[1]
-                  ? styles.roll
-                  : ""
-              }
-            >
-              {hours[1]}
-            </span>
-          </div>
-
-          <span className={styles.separator}>:</span>
-
-          <div className={styles.clockItem}>
-            <span
-              className={
-                minutes[0] !== prevMinutes[0]
-                  ? styles.roll
-                  : ""
-              }
-            >
-              {minutes[0]}
-            </span>
-
-            <span
-              className={
-                minutes[1] !== prevMinutes[1]
-                  ? styles.roll
-                  : ""
-              }
-            >
-              {minutes[1]}
-            </span>
-          </div>
-
-          <span className={styles.separator}>:</span>
-
-          <div className={styles.clockItem}>
-            <span
-              className={
-                seconds[0] !== prevSeconds[0]
-                  ? styles.roll
-                  : ""
-              }
-            >
-              {seconds[0]}
-            </span>
-
-            <span
-              className={
-                seconds[1] !== prevSeconds[1]
-                  ? styles.roll
-                  : ""
-              }
-            >
-              {seconds[1]}
-            </span>
-          </div>
-
-          <div className={styles.dateText}>
-            {time.toLocaleDateString([], {
-              weekday: "short",
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-            })}
-          </div>
-        </div>
       </div>
     </header>
   );

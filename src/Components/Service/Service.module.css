@@ -1,159 +1,253 @@
-/* ================================
-   SERVICE SECTION
-================================= */
+
+/* =====================================
+   WORKS & ACHIEVEMENTS
+===================================== */
 
 .service {
+  position: relative;
+  isolation: isolate;
+
   width: 100%;
-  margin: 0 auto;
-  padding: 100px 8%;
-  font-family: "Poppins", sans-serif;
-  color: #fff;
+  min-height: 100vh;
+  margin: 0;
+  padding: 120px 7% 110px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
+
   box-sizing: border-box;
-  text-align: center;
-  position: relative;
   overflow: hidden;
 
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+
   background:
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.08) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      rgba(255, 255, 255, 0.08) 1px,
-      transparent 1px
-    ),
     radial-gradient(
-      125% 125% at 50% -20%,
-      #ff0000 1%,
-      #000000 70%
+      ellipse at 50% 0%,
+      rgba(180, 0, 20, 0.25),
+      transparent 55%
     ),
-    #000;
-
-  background-size:
-    40px 40px,
-    40px 40px,
-    100% 100%,
-    cover;
-
-  background-repeat: repeat;
+    linear-gradient(
+      180deg,
+      #080808 0%,
+      #0b0809 50%,
+      #050505 100%
+    );
 }
 
-/* ================================
-   HEADER
-================================= */
+/* =====================================
+   BACKGROUND EFFECTS
+===================================== */
+
+.backgroundGrid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+}
+
+.backgroundGlow {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  z-index: -1;
+
+  width: 650px;
+  height: 500px;
+
+  transform: translateX(-50%);
+
+  background: rgba(255, 0, 35, 0.09);
+  filter: blur(140px);
+
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* =====================================
+   CONTENT WRAPPER
+===================================== */
+
+.contentWrapper {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   MAIN HEADER
+===================================== */
 
 .header {
-  display: flex;
+  max-width: 850px;
+  margin: 0 auto 100px;
+
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 25px;
-  margin-bottom: 50px;
+  gap: 12px;
+
+  margin-bottom: 22px;
+
+  color: #ff5555;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.eyebrowLine {
+  display: block;
+
+  width: 35px;
+  height: 1px;
+
+  background: #ff3333;
+  box-shadow: 0 0 10px #ff3333;
 }
 
 .header h2 {
   margin: 0;
-  padding-bottom: 5px;
-  font-size: 42px;
-  font-weight: 600;
-  color: var(--main-color);
-  border-bottom: 2px solid var(--main-color);
-  letter-spacing: 1px;
-  text-shadow: 0 0 12px rgba(255, 49, 49, 0.4);
-}
 
-/* ================================
-   NAV BUTTON
-================================= */
+  font-size: clamp(38px, 5.5vw, 72px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -2px;
 
-.navBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  width: 42px;
-  height: 42px;
-
-  padding: 0;
-  background: transparent;
-  border: 1px solid var(--main-color);
-  border-radius: 50%;
-
-  color: var(--main-color);
-  font-size: 18px;
-
-  cursor: pointer;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
-}
-
-.navBtn:hover:not(:disabled) {
-  background: var(--main-color);
   color: #fff;
-  box-shadow: 0 0 15px var(--main-color);
-  transform: scale(1.05);
+
+  text-shadow: 0 0 35px rgba(255, 0, 30, 0.13);
 }
 
-.navBtn:disabled {
-  opacity: 0.4;
-  cursor: default;
+.header h2 span {
+  color: #ff3535;
 }
 
-/* ================================
-   CARDS WRAPPER
-================================= */
+.header p {
+  max-width: 600px;
+  margin: 22px auto 0;
 
-.service_cards {
+  color: rgba(255, 255, 255, 0.58);
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.projectsSection,
+.certificatesSection {
+  width: 100%;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-bottom: 30px;
+}
+
+.sectionNumber {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #ff5555;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.sectionHeading h3 {
+  margin: 0;
+
+  color: #fff;
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.sectionCount {
+  padding-bottom: 8px;
+
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   PROJECTS GRID
+   ALL PROJECT CARDS SAME SIZE
+===================================== */
+
+.projectsGrid {
   display: grid;
+
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
+  gap: 22px;
 
   width: 100%;
-  max-width: 1200px;
-
-  padding: 40px;
-
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 30px;
-
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-
-  box-sizing: border-box;
 }
 
-/* ================================
-   CARD
-================================= */
+/* =====================================
+   PROJECT CARD
+===================================== */
 
-.Service_card {
+.projectCard {
+  position: relative;
+
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
 
+  width: 100%;
   min-width: 0;
-  padding: 30px;
+  min-height: 450px;
 
-  border: 2px solid rgba(128, 128, 128, 0.4);
-  border-radius: 18px;
-
-  background: rgba(255, 255, 255, 0.04);
-
-  position: relative;
   overflow: hidden;
 
-  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
 
   transition:
     border-color 0.4s ease,
@@ -161,126 +255,428 @@
     transform 0.4s ease;
 }
 
-.Service_card:hover {
-  border-color: var(--main-color);
+.projectCard:hover {
+  border-color: rgba(255, 55, 55, 0.55);
 
   box-shadow:
-    0 10px 25px rgba(255, 49, 49, 0.35),
-    0 0 20px rgba(255, 49, 49, 0.08);
+    0 20px 50px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(255, 0, 30, 0.08);
 
-  transform: translateY(-8px);
+  transform: translateY(-5px);
 }
 
-/* ================================
-   RED LIGHT SWEEP
-================================= */
+/* =====================================
+   PROJECT VISUAL
+===================================== */
 
-.Service_card::after {
+.projectVisual {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 190px;
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 0, 35, 0.23),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #211014,
+      #100b0d 55%,
+      #080808
+    );
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.projectVisual::before {
   content: "";
 
   position: absolute;
-  left: -80%;
-  top: -80%;
+  inset: 0;
 
-  width: 20px;
-  height: 210%;
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
 
-  background: rgba(255, 0, 0, 0.9);
+  background-size: 30px 30px;
+  opacity: 0.7;
+}
 
-  filter: blur(50px);
+.projectVisual::after {
+  content: "";
 
-  transform: rotate(30deg);
+  position: absolute;
+  inset: auto 0 0;
 
-  transition: left 0.8s ease;
+  height: 50%;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.5),
+    transparent
+  );
+}
+
+.projectIndex {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 2;
+
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.projectIcon {
+  position: relative;
+  z-index: 2;
+
+  color: rgba(255, 70, 70, 0.9);
+  font-size: 65px;
+
+  filter: drop-shadow(0 0 25px rgba(255, 0, 30, 0.35));
+
+  transition:
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+.projectCard:hover .projectIcon {
+  transform: scale(1.12) translateY(-5px);
+
+  filter: drop-shadow(
+    0 0 35px rgba(255, 0, 30, 0.65)
+  );
+}
+
+.projectVisualLabel {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  z-index: 2;
+
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.projectVisualGlow {
+  position: absolute;
+
+  width: 160px;
+  height: 160px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 0, 30, 0.15);
+  filter: blur(60px);
 
   pointer-events: none;
 }
 
-.Service_card:hover::after {
-  left: 200%;
+/* =====================================
+   PROJECT INFORMATION
+===================================== */
+
+.projectInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 25px;
+
+  text-align: left;
 }
 
-/* ================================
-   ICON & TEXT
-================================= */
+.projectCategory {
+  margin-bottom: 12px;
 
-.Service_card #icon {
-  font-size: 2.6rem;
-  color: var(--main-color);
-  line-height: 1;
-}
-
-.Service_card h3 {
-  margin: 0;
-
-  font-size: 1.5rem;
+  color: #ff5a5a;
+  font-size: 9px;
   font-weight: 600;
-  line-height: 1.3;
-
-  color: #ddd;
+  letter-spacing: 2px;
 }
 
-.Service_card p {
+.projectInfo h4 {
+  min-height: 54px;
+
+  display: flex;
+  align-items: flex-start;
+
+  margin: 0 0 12px;
+
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.projectInfo p {
+  flex: 1;
+
   margin: 0;
 
-  color: #ccc;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-.Service_card span {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.6);
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-top: 20px;
 }
 
-/* ================================
-   BUTTON
-   LINK + VIEW
-================================= */
+.techList span {
+  padding: 6px 10px;
 
-.Service_card a,
-.seeMoreBtn {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.045);
+
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 9px;
+  letter-spacing: 0.3px;
+}
+
+.projectLink {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  gap: 10px;
 
-  width: fit-content;
+  margin-top: auto;
+  padding-top: 24px;
 
-  padding: 8px 14px;
-
-  color: var(--main-color);
-  background: transparent;
-
-  border: 1px solid var(--main-color);
-  border-radius: 6px;
-
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  color: #ff5b5b;
+  font-size: 12px;
+  font-weight: 600;
 
   text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    gap 0.3s ease;
+}
+
+.projectLink:hover {
+  color: #fff;
+  gap: 15px;
+}
+
+/* =====================================
+   CERTIFICATES SECTION
+===================================== */
+
+.certificatesSection {
+  margin-top: 125px;
+}
+
+.certificatesGrid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* =====================================
+   CERTIFICATE CARD
+===================================== */
+
+.certificateCard {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  text-align: left;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.045);
+
+  color: #fff;
+  font-family: inherit;
 
   cursor: pointer;
 
   transition:
-    background-color 0.3s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.certificateCard:hover {
+  border-color: rgba(255, 65, 65, 0.55);
+
+  box-shadow: 0 15px 35px rgba(255, 0, 30, 0.1);
+}
+
+/* CERTIFICATE IMAGE */
+
+.certificateImageWrap {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1.42 / 1;
+
+  overflow: hidden;
+
+  background: #171313;
+}
+
+.certificateImageWrap img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.6s ease,
+    filter 0.4s ease;
+}
+
+.certificateCard:hover .certificateImageWrap img {
+  transform: scale(1.06);
+  filter: brightness(0.55);
+}
+
+.certificateOverlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+}
+
+.certificateOverlay i {
+  color: #ff5a5a;
+  font-size: 24px;
+}
+
+.certificateCard:hover .certificateOverlay {
+  opacity: 1;
+}
+
+/* CERTIFICATE DETAILS */
+
+.certificateInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 115px;
+  padding: 17px;
+}
+
+.certificateInfo h4 {
+  margin: 0 0 7px;
+
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.certificateInfo p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.certificateYear {
+  display: block;
+
+  margin-top: 16px;
+
+  color: #ff6969;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+/* =====================================
+   VIEW ALL CERTIFICATES
+===================================== */
+
+.certificatesToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 40px auto 0;
+  padding: 13px 22px;
+
+  border: 1px solid rgba(255, 70, 70, 0.55);
+  border-radius: 8px;
+
+  background: rgba(255, 0, 30, 0.06);
+
+  color: #ff6666;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
     color 0.3s ease,
     box-shadow 0.3s ease,
     transform 0.3s ease;
 }
 
-.Service_card a:hover,
-.seeMoreBtn:hover {
-  background: var(--main-color);
+.certificatesToggle:hover {
+  background: #e52635;
   color: #fff;
-  box-shadow: 0 0 15px var(--main-color);
-  transform: translateY(-2px);
+
+  box-shadow: 0 0 25px rgba(255, 0, 30, 0.2);
+  transform: translateY(-3px);
 }
 
-/* ================================
-   MODAL OVERLAY
-================================= */
+/* =====================================
+   CERTIFICATE MODAL
+===================================== */
 
 .modalOverlay {
   position: fixed;
@@ -292,223 +688,626 @@
   align-items: center;
   justify-content: center;
 
-  padding: 40px;
+  padding: 35px;
 
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.94);
 
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   box-sizing: border-box;
 }
-
-/* ================================
-   MODAL WRAPPER
-================================= */
 
 .modalWrapper {
   position: relative;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
 
-  max-width: 100%;
-  max-height: 100%;
+  max-width: 95vw;
+  max-height: 95vh;
 }
-
-/* ================================
-   MODAL IMAGE
-================================= */
 
 .modalImage {
   display: block;
 
-  max-width: 95vw;
-  max-height: 90vh;
+  max-width: 90vw;
+  max-height: 78vh;
 
   object-fit: contain;
 
-  border-radius: 12px;
+  border-radius: 10px;
 
-  box-shadow:
-    0 25px 80px rgba(255, 0, 0, 0.35);
+  box-shadow: 0 20px 80px rgba(255, 0, 30, 0.2);
 }
 
-/* ================================
-   CLOSE BUTTON
-================================= */
+.modalCaption {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.modalCaption span {
+  color: #ff6868;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.modalCaption h3 {
+  margin: 5px 0;
+
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modalCaption p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+}
 
 .closeBtn {
   position: fixed;
-
   top: 25px;
   right: 35px;
 
   z-index: 10000;
 
-  padding: 0;
+  width: 42px;
+  height: 42px;
 
-  background: transparent;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.06);
 
   color: #fff;
-
-  font-family: inherit;
-  font-size: 28px;
-  font-weight: 500;
-
-  line-height: 1;
+  font-size: 20px;
 
   cursor: pointer;
 
   transition:
-    color 0.25s ease,
-    transform 0.25s ease;
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
 .closeBtn:hover {
-  color: var(--main-color);
-  transform: scale(1.1);
+  background: #e52635;
+  transform: rotate(90deg);
 }
 
-/* ================================
-   TABLET
-================================= */
+/* =====================================
+   LARGE TABLET
+===================================== */
 
-@media (max-width: 1200px) {
-  .service_cards {
+@media (max-width: 1100px) {
+  .service {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .projectsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-/* ================================
-   SMALL TABLET
-================================= */
-
-@media (max-width: 900px) {
-  .service_cards {
-    grid-template-columns: 1fr;
-  }
-
-  .Service_card {
-    align-items: center;
-    text-align: center;
-  }
-
-  .header h2 {
-    font-size: 34px;
+  .certificatesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* ================================
-   MOBILE
-================================= */
+/* =====================================
+   TABLET
+===================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .service {
-    padding: 50px 5%;
+    padding: 90px 5% 80px;
   }
 
   .header {
-    flex-direction: column;
+    margin-bottom: 75px;
+  }
+
+  .sectionHeading {
+    margin-bottom: 23px;
+  }
+
+  .projectsGrid {
+    gap: 16px;
+  }
+
+  .projectCard {
+    min-height: 420px;
+  }
+
+  .projectVisual {
+    min-height: 190px;
+  }
+
+  .projectInfo {
+    padding: 22px;
+  }
+
+  .certificatesSection {
+    margin-top: 90px;
+  }
+
+  .certificatesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
-    margin-bottom: 35px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .service {
+    padding: 75px 5% 65px;
+  }
+
+  .header {
+    margin-bottom: 65px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
   }
 
   .header h2 {
-    font-size: 28px;
+    font-size: clamp(34px, 9vw, 46px);
+    letter-spacing: -1.5px;
   }
 
-  .navBtn {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
+  .header p {
+    max-width: 340px;
+    font-size: 12px;
   }
 
-  .service_cards {
+  .sectionHeading {
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .sectionNumber {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .sectionHeading h3 {
+    font-size: 29px;
+  }
+
+  .sectionCount {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .projectsGrid {
     grid-template-columns: 1fr;
-    gap: 25px;
-
-    padding: 25px;
-
-    border-radius: 24px;
+    gap: 18px;
   }
 
-  .Service_card {
-    align-items: center;
-
-    padding: 20px;
-
-    text-align: center;
+  .projectCard {
+    min-height: 420px;
   }
 
-  .Service_card h3 {
-    font-size: 1.25rem;
+  .projectVisual {
+    min-height: 190px;
   }
 
-  .Service_card p {
-    font-size: 0.9rem;
+  .projectInfo {
+    padding: 23px;
   }
 
-  .Service_card span {
-    font-size: 0.8rem;
+  .projectInfo h4 {
+    font-size: 19px;
   }
 
-  .seeMoreBtn {
-    padding: 6px 12px;
-    font-size: 13px;
+  .projectInfo p {
+    font-size: 11px;
+  }
+
+  .certificatesSection {
+    margin-top: 75px;
+  }
+
+  .certificatesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .certificateInfo {
+    min-height: 110px;
+    padding: 12px;
+  }
+
+  .certificateInfo h4 {
+    font-size: 11px;
+  }
+
+  .certificateInfo p {
+    font-size: 9px;
+  }
+
+  .certificateYear {
+    font-size: 8px;
+  }
+
+  .certificatesToggle {
+    margin-top: 30px;
+    padding: 11px 17px;
+    font-size: 11px;
   }
 
   .modalOverlay {
-    padding: 20px;
+    padding: 15px;
   }
 
   .modalImage {
-    max-width: 100%;
-    max-height: 85vh;
+    max-width: 95vw;
+    max-height: 70vh;
   }
 
   .closeBtn {
     top: 15px;
-    right: 20px;
-    font-size: 24px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
   }
 }
 
-/* ================================
+/* =====================================
    EXTRA SMALL MOBILE
-================================= */
+===================================== */
 
 @media (max-width: 360px) {
   .service {
-    padding: 45px 4%;
-  }
-
-  .service_cards {
-    padding: 18px;
-  }
-
-  .Service_card {
-    padding: 18px;
+    padding-right: 4%;
+    padding-left: 4%;
   }
 
   .header h2 {
+    font-size: 32px;
+  }
+
+  .sectionHeading h3 {
     font-size: 25px;
+  }
+
+  .certificatesGrid {
+    gap: 9px;
+  }
+
+  .certificateInfo {
+    padding: 10px;
   }
 }
 
-/* ================================
+/* =====================================
    REDUCED MOTION
-================================= */
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .navBtn,
-  .Service_card,
-  .Service_card::after,
-  .Service_card a,
-  .seeMoreBtn,
+  .projectCard,
+  .projectIcon,
+  .projectLink,
+  .certificateCard,
+  .certificateImageWrap img,
+  .certificateOverlay,
+  .certificatesToggle,
   .closeBtn {
-    transition: none;
+    transition: none !important;
   }
+}
+.projectVisual {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  min-height: 220px;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #111;
+}
+
+.projectPreview {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.7s ease;
+}
+
+.projectCard:hover .projectPreview {
+  transform: scale(1.05);
+}
+
+.projectIndex {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 3;
+  padding: 6px 10px;
+  color: #fff;
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+}
+
+
+/* =====================================
+   LIGHT MODE
+===================================== */
+
+/* MAIN SECTION */
+
+:global(html[data-theme="light"]) .service {
+  color: #171717;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(220, 0, 25, 0.10),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fffafa 50%,
+      #ffffff 100%
+    );
+}
+
+/* BACKGROUND EFFECTS */
+
+:global(html[data-theme="light"]) .backgroundGrid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+}
+
+:global(html[data-theme="light"]) .backgroundGlow {
+  background: rgba(255, 0, 35, 0.07);
+}
+
+/* MAIN HEADER */
+
+:global(html[data-theme="light"]) .header h2 {
+  color: #171717;
+  text-shadow: 0 0 35px rgba(255, 0, 30, 0.06);
+}
+
+:global(html[data-theme="light"]) .header p {
+  color: rgba(0, 0, 0, 0.58);
+}
+
+/* SECTION HEADING */
+
+:global(html[data-theme="light"]) .sectionHeading h3 {
+  color: #171717;
+}
+
+:global(html[data-theme="light"]) .sectionCount {
+  color: rgba(0, 0, 0, 0.42);
+}
+
+/* PROJECT CARDS */
+
+:global(html[data-theme="light"]) .projectCard {
+  border-color: rgba(0, 0, 0, 0.09);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(250, 250, 250, 0.75)
+    );
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.07);
+}
+
+:global(html[data-theme="light"]) .projectCard:hover {
+  border-color: rgba(255, 55, 55, 0.5);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.1),
+    0 0 30px rgba(255, 0, 30, 0.07);
+}
+
+/* PROJECT VISUAL */
+
+:global(html[data-theme="light"]) .projectVisual {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 0, 35, 0.13),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #fff0f1,
+      #f8eeee 55%,
+      #f3f3f3
+    );
+
+  border-bottom-color: rgba(0, 0, 0, 0.07);
+}
+
+:global(html[data-theme="light"]) .projectVisual::before {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+}
+
+:global(html[data-theme="light"]) .projectVisual::after {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+}
+
+:global(html[data-theme="light"]) .projectIndex {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+:global(html[data-theme="light"]) .projectVisualLabel {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+:global(html[data-theme="light"]) .projectVisualGlow {
+  background: rgba(255, 0, 30, 0.09);
+}
+
+/* PROJECT INFORMATION */
+
+:global(html[data-theme="light"]) .projectInfo h4 {
+  color: #171717;
+}
+
+:global(html[data-theme="light"]) .projectInfo p {
+  color: rgba(0, 0, 0, 0.58);
+}
+
+/* TECHNOLOGY TAGS */
+
+:global(html[data-theme="light"]) .techList span {
+  border-color: rgba(0, 0, 0, 0.09);
+  background: rgba(0, 0, 0, 0.035);
+  color: rgba(0, 0, 0, 0.68);
+}
+
+/* PROJECT LINK */
+
+:global(html[data-theme="light"]) .projectLink {
+  color: #e52635;
+}
+
+:global(html[data-theme="light"]) .projectLink:hover {
+  color: #a80019;
+}
+
+/* CERTIFICATE CARDS */
+
+:global(html[data-theme="light"]) .certificateCard {
+  border-color: rgba(0, 0, 0, 0.09);
+  background: rgba(255, 255, 255, 0.85);
+  color: #171717;
+}
+
+:global(html[data-theme="light"]) .certificateCard:hover {
+  border-color: rgba(255, 65, 65, 0.5);
+
+  box-shadow: 0 15px 35px rgba(255, 0, 30, 0.08);
+}
+
+/* CERTIFICATE IMAGE */
+
+:global(html[data-theme="light"]) .certificateImageWrap {
+  background: #f3eeee;
+}
+
+/* CERTIFICATE DETAILS */
+
+:global(html[data-theme="light"]) .certificateInfo h4 {
+  color: #171717;
+}
+
+:global(html[data-theme="light"]) .certificateInfo p {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* VIEW ALL BUTTON */
+
+:global(html[data-theme="light"]) .certificatesToggle {
+  background: rgba(255, 0, 30, 0.045);
+  color: #df2635;
+  border-color: rgba(255, 70, 70, 0.4);
+}
+
+:global(html[data-theme="light"]) .certificatesToggle:hover {
+  background: #e52635;
+  color: #ffffff;
+
+  box-shadow: 0 0 25px rgba(255, 0, 30, 0.14);
+}
+
+/* CERTIFICATE MODAL */
+
+:global(html[data-theme="light"]) .modalOverlay {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+:global(html[data-theme="light"]) .modalImage {
+  box-shadow: 0 20px 80px rgba(255, 0, 30, 0.12);
+}
+
+:global(html[data-theme="light"]) .modalCaption h3 {
+  color: #171717;
+}
+
+:global(html[data-theme="light"]) .modalCaption p {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+:global(html[data-theme="light"]) .closeBtn {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.045);
+  color: #171717;
+}
+
+:global(html[data-theme="light"]) .closeBtn:hover {
+  background: #e52635;
+  color: #ffffff;
+}
+
+/* =====================================
+   SMOOTH THEME TRANSITION
+===================================== */
+
+.service,
+.header h2,
+.header p,
+.sectionHeading h3,
+.sectionCount,
+.projectCard,
+.projectVisual,
+.projectVisual::before,
+.projectVisual::after,
+.projectInfo h4,
+.projectInfo p,
+.techList span,
+.projectLink,
+.certificateCard,
+.certificateInfo h4,
+.certificateInfo p,
+.certificatesToggle,
+.modalOverlay,
+.modalCaption h3,
+.modalCaption p,
+.closeBtn {
+  transition:
+    background-color 0.65s ease,
+    background 0.65s ease,
+    color 0.65s ease,
+    border-color 0.65s ease,
+    box-shadow 0.65s ease;
+}
+
+.backgroundGrid,
+.backgroundGlow {
+  transition:
+    background 0.65s ease,
+    opacity 0.65s ease;
 }

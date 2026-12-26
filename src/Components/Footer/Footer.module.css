@@ -12,3 +12,23 @@
 .footer p {
     margin: 0; /* Hilangkan margin default */
 }
+/* ================================
+   LIGHT MODE
+================================ */
+
+:global(html[data-theme="light"]) .footer {
+    background-color: #ffffff;
+    color: #171717;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ================================
+   SMOOTH THEME TRANSITION
+================================ */
+
+.footer {
+    transition:
+        background-color 0.65s ease,
+        color 0.65s ease,
+        border-color 0.65s ease;
+}

@@ -1,23 +1,25 @@
+
 import { useEffect, useRef } from "react";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
 
 import AboutCSS from "./../About/About.module.css";
-import About_img from "./../../../public/about.jpg";
 
 function About() {
   const buttonRef = useRef(null);
 
   useEffect(() => {
-    AOS.init({
-      duration: 1100,
-      easing: "ease-out-cubic",
-      once: false,
-      mirror: true,
-      offset: 120,
-      anchorPlacement: "top-bottom",
-    });
+AOS.init({
+  duration: 850,
+  easing: "ease-out-cubic",
+  once: false,
+  mirror: true,
+  offset: 100,
+  anchorPlacement: "top-bottom",
+  debounceDelay: 50,
+  throttleDelay: 99,
+});
 
     const handleMouseMove = (e) => {
       if (!buttonRef.current) return;
@@ -32,7 +34,7 @@ function About() {
         e.clientY - btnY
       );
 
-      const magnetStrength = 0.25;
+      const magnetStrength = 0.01;
 
       if (distance < 150) {
         buttonRef.current.style.transform = `
@@ -40,17 +42,17 @@ function About() {
             ${(e.clientX - btnX) * magnetStrength}px,
             ${(e.clientY - btnY) * magnetStrength}px
           )
-          scale(1.05)
+          scale(1.04)
         `;
 
         buttonRef.current.style.boxShadow =
-          "0 0 20px rgba(255,49,49,0.7)";
+          "0 0 25px rgba(255,49,49,0.55)";
       } else {
         buttonRef.current.style.transform =
           "translate(0, 0) scale(1)";
 
         buttonRef.current.style.boxShadow =
-          "0 0 10px rgba(255,49,49,0.4)";
+          "0 0 10px rgba(255,49,49,0.35)";
       }
     };
 
@@ -64,76 +66,138 @@ function About() {
   return (
     <section id="about" className={AboutCSS.about_section}>
       <div className={AboutCSS.about}>
-        {/* ABOUT IMAGE */}
-        <div
-          className={AboutCSS.about_img}
-          data-aos="fade-right"
-          data-aos-delay="100"
-        >
-          <img
-            src={About_img}
-            alt="Natravell Sitra - Front End Developer"
-          />
-        </div>
 
-        {/* ABOUT INFORMATION */}
+        {/* ================= ABOUT INFORMATION ================= */}
+
         <div className={AboutCSS.about_info}>
-          <h2
+
+          <div
+            className={AboutCSS.about_eyebrow}
             data-aos="fade-down"
+            data-aos-delay="100"
+          >
+            <span className={AboutCSS.eyebrow_line}></span>
+            ABOUT ME / FRONT-END DEVELOPER
+          </div>
+
+          <h2
+            className={AboutCSS.about_title}
+            data-aos="fade-up"
             data-aos-delay="180"
           >
-            Natravell Sitra
+            Crafting Digital
+            <br />
+            Experiences Through
+            <br />
+            <span>Code & Creativity.</span>
           </h2>
 
           <h3
-            data-aos="fade-down"
+            className={AboutCSS.about_name}
+            data-aos="fade-up"
             data-aos-delay="280"
           >
-            Hi, I am{" "}
-            <span>Front-End Web</span> Developer
+            I'm <span>Natravell Sitra</span>
           </h3>
 
           <p
+            className={AboutCSS.about_description}
             data-aos="fade-up"
             data-aos-delay="380"
           >
-            Saya adalah Natravell Sitra, seorang siswa yang
-            menekuni bidang Teknik Komputer dan Jaringan dengan
-            fokus pada pengembangan Front-End dan Dunia IT.
-            Saya memiliki tekad yang kuat untuk terus belajar
-            dan mengasah keterampilan saya demi mencapai
-            kesempurnaan. Selalu berusaha untuk menemukan solusi
-            terbaik dalam setiap proyek yang saya kerjakan dan
-            memiliki minat besar di bidang Front-End dan Dunia IT.
+            Saya adalah Natravell Sitra, mahasiswa Teknologi
+            Informasi yang memiliki ketertarikan besar pada
+            pengembangan Front-End dan dunia teknologi.
+            Saya senang membangun pengalaman digital yang
+            modern, responsif, dan interaktif, sekaligus
+            terus mengembangkan kemampuan melalui berbagai
+            proyek dan eksplorasi teknologi baru.
           </p>
 
-          <a
+          {/* ================= ACTION BUTTONS ================= */}
+
+          <div
+            className={AboutCSS.about_actions}
             data-aos="fade-up"
             data-aos-delay="480"
-            href="https://drive.google.com/file/d/1lOODIbOYgh33GgpdqDM9V1oXQ1CudlDw/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
           >
-            <button
+            <a
+              href="https://drive.google.com/file/d/1lOODIbOYgh33GgpdqDM9V1oXQ1CudlDw/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={AboutCSS.download_button}
               ref={buttonRef}
-              style={{
-                transition:
-                  "transform 0.25s ease, box-shadow 0.25s ease",
-                backgroundColor: "#ff3131",
-                color: "#fff",
-                border: "none",
-                padding: "12px 28px",
-                fontSize: "16px",
-                borderRadius: "50px",
-                cursor: "pointer",
-                boxShadow:
-                  "0 0 10px rgba(255,49,49,0.4)",
-              }}
             >
               Download CV
-            </button>
-          </a>
+              <span>↗</span>
+            </a>
+
+            <a
+              href="#service"
+              className={AboutCSS.explore_button}
+              onClick={(e) => {
+                e.preventDefault();
+
+                document.getElementById("service")?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }}
+            >
+              Explore Projects
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div
+            className={AboutCSS.about_meta}
+            data-aos="fade-up"
+            data-aos-delay="580"
+          >
+            <span>BASED IN INDONESIA</span>
+            <span className={AboutCSS.meta_separator}></span>
+            <span>INFORMATION TECHNOLOGY</span>
+          </div>
+
         </div>
+
+        {/* ================= PORTRAIT PLACEHOLDER ================= */}
+
+        <div
+          className={AboutCSS.about_img}
+          data-aos="fade-left"
+          data-aos-delay="250"
+        >
+          <div className={AboutCSS.portrait_frame}>
+
+            <div className={AboutCSS.portrait_grid}></div>
+
+            <div className={AboutCSS.portrait_glow}></div>
+
+            <div className={AboutCSS.portrait_placeholder}>
+              <div className={AboutCSS.placeholder_content}>
+                <span className={AboutCSS.placeholder_number}>
+                  001
+                </span>
+
+                <div className={AboutCSS.placeholder_icon}>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <p>PORTRAIT</p>
+                <small>IMAGE WILL BE PLACED HERE</small>
+              </div>
+            </div>
+
+            <div className={AboutCSS.portrait_label}>
+              <span className={AboutCSS.portrait_status}></span>
+              DEVELOPER PROFILE
+            </div>
+
+          </div>
+        </div>
+
       </div>
     </section>
   );

@@ -1,618 +1,399 @@
+
 :root {
-  --pill-bg: rgba(0, 0, 0, 0.6);
-  --pill-text: #fff;
-  --pill-hover-bg: #ff3131;
-  --pill-hover-text: #fff;
-  --pill-radius: 50px;
-  --transition-speed: 0.3s;
-  --pill-glow: rgba(255, 49, 49, 0.6);
-
-  --circle-size: 72px;
-  --expand-width: 250px;
-  --expand-offset: 33px;
+  --nav-bg: rgba(8, 8, 8, 0.78);
+  --nav-border: rgba(255, 255, 255, 0.09);
+  --nav-text: #ffffff;
+  --nav-muted: rgba(255, 255, 255, 0.58);
+  --nav-red: #ff3131;
+  --nav-glow: rgba(255, 49, 49, 0.38);
+  --nav-shadow: rgba(0, 0, 0, 0.35);
 }
 
-/* =========================
-   HEADER
-========================= */
-
+/* HEADER */
 .header {
-  width: 100%;
   position: fixed;
-  top: 0;
-  left: 0;
-
-  display: flex;
-  justify-content: center;
-
-  z-index: 999;
-
-  transform: translateY(-100%);
+  top: 50%;
+  left: 25px;
+  z-index: 9999;
+  transform: translate(-35px, -50%);
   opacity: 0;
-
   transition:
-    transform 1.2s ease,
-    opacity 1.2s ease;
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.8s ease;
+  pointer-events: none;
 }
 
-.header.slideDown {
-  transform: translateY(20px);
+.header.slideIn {
+  transform: translate(0, -50%);
   opacity: 1;
-}
-
-/* =========================
-   WRAPPER
-========================= */
-
-.navWrapper {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  margin-left: 60px;
-
-  max-width: calc(100% - 30px);
-}
-
-/* =========================
-   SPOTIFY CIRCLE
-========================= */
-
-.leftCircle {
-  height: var(--circle-size);
-  width: var(--circle-size);
-
-  background: var(--pill-bg);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-
-  border-radius: 50%;
-
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.3);
-
-  flex-shrink: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  cursor: pointer;
-
-  position: relative;
-  overflow: visible;
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.leftCircle:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.4),
-    0 0 15px rgba(29, 185, 84, 0.2);
-}
-
-.leftCircle::before {
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-  right: calc(var(--circle-size) - var(--expand-offset));
-
-  height: 100%;
-  width: 0;
-
-  background: var(--pill-bg);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-
-  border-radius: 50px 0 0 50px;
-
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.3);
-
-  transition: width 0.5s ease;
-
-  z-index: -1;
-}
-
-.expanded::before {
-  width: var(--expand-width);
-}
-
-/* =========================
-   SPOTIFY ICON
-========================= */
-
-.spotifyIcon {
-  color: #1db954;
-  font-size: 48px;
-
-  transition:
-    transform 0.3s ease,
-    filter 0.3s ease;
-}
-
-.leftCircle:hover .spotifyIcon {
-  transform: scale(1.08);
-  filter: drop-shadow(0 0 8px rgba(29, 185, 84, 0.45));
-}
-
-/* =========================
-   PILL NAV
-========================= */
-
-.pillNav {
-  display: flex;
-  align-items: center;
-
-  gap: 15px;
-
-  background: var(--pill-bg);
-
-  padding: 24px 30px;
-
-  border-radius: var(--pill-radius);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.3);
-
-  transition:
-    all var(--transition-speed) ease;
-
-  white-space: nowrap;
-}
-
-/* =========================
-   NAV TITLE
-========================= */
-
-.navTitle {
-  color: var(--pill-text);
-
-  font-weight: 600;
-
-  margin-right: 8px;
-
-  text-shadow:
-    0 0 8px var(--pill-glow);
-
-  font-size: 18px;
-
-  white-space: nowrap;
-}
-
-/* =========================
-   NAV PILL
-========================= */
-
-.pill {
-  color: var(--pill-text);
-
-  text-decoration: none;
-
-  padding: 8px 20px;
-
-  border-radius: var(--pill-radius);
-
-  font-weight: 500;
-
-  transition:
-    all var(--transition-speed) ease;
-
-  position: relative;
-
-  white-space: nowrap;
-
-  z-index: 1;
-}
-
-.pill::after {
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-  left: 0;
-
-  width: 0%;
-  height: 100%;
-
-  background: var(--pill-glow);
-
-  border-radius: var(--pill-radius);
-
-  opacity: 0.2;
-
-  transition: width 0.3s ease;
-
-  z-index: -1;
-}
-
-.pill:hover::after,
-.active::after {
-  width: 100%;
-}
-
-.pill:hover,
-.active {
-  background: var(--pill-hover-bg);
-
-  color: var(--pill-hover-text);
-
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 0 15px var(--pill-glow);
-}
-
-/* =========================
-   PLAYER
-========================= */
-
-.player {
-  position: absolute;
-
-  left: -230px;
-
-  width: 210px;
-  height: 100%;
-
-  display: flex;
-  flex-direction: column;
-
-  justify-content: center;
-  align-items: center;
-
-  padding-left: 35px;
-
-  gap: 8px;
-
-  color: white;
-
-  opacity: 0;
-
-  transform: translateX(30px);
-
-  animation:
-    slideFadeIn 1.35s ease forwards;
-
   pointer-events: auto;
 }
 
-.trackTitle {
-  width: 100%;
-
-  font-size: 14px;
-  font-weight: 500;
-
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-
-  align-self: flex-start;
-
-  margin-left: 1px;
+/* SIDEBAR */
+.sidebarWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  position: relative;
 }
 
-.controls {
+/* THEME BUTTON */
+.themeButton {
+  width: 48px;
+  height: 48px;
   display: flex;
-
-  gap: 16px;
-
-  font-size: 18px;
-
   align-items: center;
   justify-content: center;
-
-  width: 100%;
+  flex-shrink: 0;
+  border: 1px solid var(--nav-border);
+  border-radius: 50%;
+  color: var(--nav-text);
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 8px 25px var(--nav-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.controls svg {
-  cursor: pointer;
+.themeButton:hover {
+  transform: rotate(20deg) scale(1.08);
+  color: var(--nav-red);
+  box-shadow:
+    0 0 20px var(--nav-glow),
+    0 8px 25px var(--nav-shadow);
+}
+
+/* MAIN CAPSULE */
+.pillNav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 10px;
+  width: 66px;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  border-radius: 50px;
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 12px 35px var(--nav-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  overflow: visible;
+}
+
+/* SHARED RED INDICATOR */
+.liquidIndicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 30px;
+  background: var(--nav-red);
+  box-shadow:
+    0 0 14px var(--nav-glow),
+    0 0 28px rgba(255, 49, 49, 0.17);
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, width;
 
   transition:
-    transform 0.2s ease,
-    color 0.2s ease;
+    transform 0.75s cubic-bezier(0.34, 1.45, 0.64, 1),
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s ease;
 }
 
-.controls svg:hover {
-  color: #1db954;
-
-  transform: scale(1.2);
-}
-
-@keyframes slideFadeIn {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* =========================
-   CLOCK BOX
-========================= */
-
-.clockWrapper {
+/* NAV ITEM */
+.navItem {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
   display: flex;
   align-items: center;
-
-  gap: 10px;
-
-  background: var(--pill-bg);
-
-  padding: 8px 16px;
-
-  border-radius: var(--pill-radius);
-
-  color: var(--pill-text);
-
-  font-family: "Poppins", sans-serif;
-
-  font-weight: 500;
-
-  font-size: 14px;
-
-  text-align: center;
-
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.3);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-
-  white-space: nowrap;
+  justify-content: flex-start;
+  position: relative;
+  box-sizing: border-box;
+  border-radius: 50px;
+  color: var(--nav-muted);
+  text-decoration: none;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 1;
+  transition: color 0.25s ease;
 }
 
-.clockItem {
+.navItem:hover,
+.navItem:focus,
+.navItem:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.navItem.active {
+  width: 46px;
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+/* ICON */
+.iconWrapper {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
   display: flex;
-  gap: 2px;
-
-  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  color: inherit;
 }
 
-.separator {
+.navItem.active .iconWrapper,
+.navItem.active svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* LABEL */
+.navLabel {
+  position: absolute;
+  left: 46px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
   font-weight: 600;
+  padding-right: 15px;
+  z-index: 2;
+  transition: opacity 0.3s ease;
 }
 
-.dateText {
-  font-size: 12px;
+.navItem.active .navLabel {
+  opacity: 1;
 }
 
-/* =========================
-   ROLLING DIGIT
-========================= */
-
-.roll {
-  display: inline-block;
-
-  animation:
-    rollDown 0.4s ease forwards;
+/* LIGHT MODE */
+.light {
+  --nav-bg: rgba(255, 255, 255, 0.84);
+  --nav-border: rgba(0, 0, 0, 0.09);
+  --nav-text: #171717;
+  --nav-muted: rgba(0, 0, 0, 0.48);
+  --nav-shadow: rgba(0, 0, 0, 0.12);
 }
 
-@keyframes rollDown {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-
-  50% {
-    transform: translateY(10%);
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(0%);
-    opacity: 1;
-  }
+.light .navItem.active,
+.light .navItem.active .navLabel {
+  color: #ffffff !important;
 }
 
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 1100px) {
-  .navWrapper {
-    margin-left: 30px;
-    gap: 8px;
+/* TABLET */
+@media (max-width: 900px) and (min-width: 601px) {
+  .header {
+    left: 17px;
   }
 
   .pillNav {
-    gap: 8px;
-    padding: 18px 20px;
-  }
-
-  .pill {
-    padding: 7px 14px;
-    font-size: 14px;
-  }
-
-  .navTitle {
-    font-size: 16px;
-    margin-right: 2px;
-  }
-
-  .clockWrapper {
     gap: 7px;
-    padding: 7px 12px;
-    font-size: 13px;
+    padding: 11px 8px;
   }
 
-  .dateText {
-    font-size: 11px;
+  .navItem,
+  .iconWrapper {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+  }
+
+  .navLabel {
+    left: 43px;
+    font-size: 12px;
+    padding-right: 13px;
+  }
+
+  .themeButton {
+    width: 44px;
+    height: 44px;
   }
 }
 
-/* =========================
-   SMALL TABLET
-========================= */
-
-@media (max-width: 900px) {
-  .navWrapper {
-    margin-left: 15px;
+/* MOBILE - BOTTOM HORIZONTAL NAVBAR */
+@media (max-width: 600px) {
+  .header {
+    top: auto;
+    left: 50%;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    transform: translate(-50%, 35px);
+    width: max-content;
+    max-width: calc(100% - 20px);
   }
 
-  .clockWrapper {
-    font-size: 12px;
-    padding: 6px 10px;
+  .header.slideIn {
+    transform: translate(-50%, 0);
   }
 
-  .dateText {
-    font-size: 10px;
+  /* THEME BUTTON BESIDE NAVBAR */
+  .sidebarWrapper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
   }
 
-  .spotifyIcon {
-    font-size: 36px;
+  .themeButton {
+    width: 42px;
+    height: 42px;
   }
 
-  .leftCircle {
-    width: 58px;
-    height: 58px;
-  }
-
+  /* HORIZONTAL CAPSULE */
   .pillNav {
-    padding: 14px 16px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: max-content;
+    max-width: calc(100vw - 75px);
+    padding: 6px;
+    border-radius: 50px;
+  }
+
+  .navItem,
+  .iconWrapper {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+  }
+
+  .navItem svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  /* ACTIVE LABEL EXPANDS TO THE RIGHT */
+  .navLabel {
+    left: 39px;
+    font-size: 11px;
+    padding-right: 10px;
+  }
+
+  .themeButton svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* VERY SMALL MOBILE */
+@media (max-width: 380px) {
+  .header {
+    max-width: calc(100% - 12px);
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .sidebarWrapper {
     gap: 6px;
   }
 
-  .pill {
-    padding: 6px 11px;
-    font-size: 13px;
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 768px) {
-  .leftCircle {
-    display: none;
-  }
-
-  .header {
-    padding: 0 10px;
-  }
-
-  .navWrapper {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-
-    justify-content: center;
-  }
-
-  .pillNav {
-    width: auto;
-    max-width: 100%;
-
-    justify-content: center;
-
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .pillNav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .navTitle {
-    display: none;
-  }
-}
-
-/* =========================
-   SMALL MOBILE
-========================= */
-
-@media (max-width: 425px) {
-  .header {
-    padding: 0 8px;
-  }
-
-  .navWrapper {
-    margin-left: 0;
-  }
-
-  .clockWrapper {
-    display: none;
-  }
-
-  .pillNav {
-    padding: 10px 12px;
-
-    gap: 5px;
-
-    border-radius: 40px;
-  }
-
-  .pill {
-    padding: 6px 10px;
-
-    font-size: 11px;
-  }
-
-  .pill:hover,
-  .active {
-    transform: translateY(-1px);
-
-    box-shadow:
-      0 0 10px var(--pill-glow);
-  }
-}
-
-/* =========================
-   VERY SMALL MOBILE
-========================= */
-
-@media (max-width: 360px) {
-  .header {
-    padding: 0 5px;
+  .themeButton {
+    width: 38px;
+    height: 38px;
   }
 
   .pillNav {
     gap: 3px;
-    padding: 8px 9px;
+    padding: 5px;
   }
 
-  .pill {
-    padding: 5px 8px;
+  .navItem,
+  .iconWrapper {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+
+  .navItem svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .navLabel {
+    left: 35px;
     font-size: 10px;
+    padding-right: 8px;
   }
 }
 
-/* =========================
-   REDUCED MOTION
-========================= */
-
+/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
-  .header {
-    transition: none;
+  .header,
+  .themeButton,
+  .navItem,
+  .navLabel,
+  .liquidIndicator {
+    transition: none !important;
+  }
+}
+
+/* =================================
+   MOBILE ONLY - DYNAMIC NAV EXPANSION
+================================= */
+
+@media (max-width: 600px) {
+  .navItem {
+    overflow: visible;
+    transition:
+      width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.25s ease;
   }
 
-  .pill,
-  .pill::after,
-  .leftCircle,
-  .spotifyIcon,
-  .controls svg {
-    transition: none;
+  .navItem.active {
+    width: 100px;
+    flex-basis: 100px;
   }
 
-  .player,
-  .roll {
-    animation: none;
+  .navLabel {
+    left: 39px;
+    padding-right: 7px;
+    opacity: 0;
+    transform: translate(8px, -50%);
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .navItem.active .navLabel {
+    opacity: 1;
+    transform: translate(0, -50%);
+    transition-delay: 0.08s;
+  }
+}
+
+/* VERY SMALL MOBILE */
+@media (max-width: 380px) {
+  .navItem.active {
+    width: 88px;
+    flex-basis: 88px;
+  }
+
+  .navLabel {
+    left: 35px;
+    font-size: 9px;
+    padding-right: 5px;
   }
 }

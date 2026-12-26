@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+
+import React, { useEffect, useState } from "react";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -8,143 +9,108 @@ import { AnimatePresence, motion } from "framer-motion";
 import ServiceCSS from "./../Service/Service.module.css";
 
 function Service() {
-  const [view, setView] = useState("projects");
   const [activeCert, setActiveCert] = useState(null);
   const [showAllCerts, setShowAllCerts] = useState(false);
 
-  const titleRef = useRef(null);
-
-  /* =========================
-     AOS
-  ========================== */
+  // =========================
+  // AOS INITIALIZATION
+  // =========================
 
   useEffect(() => {
     AOS.init({
-      duration: 1500,
+      duration: 1000,
       easing: "ease-out-cubic",
       once: false,
       mirror: true,
-      offset: 150,
+      offset: 100,
       anchorPlacement: "top-bottom",
     });
 
     AOS.refresh();
   }, []);
 
-  /* =========================
-     SCRAMBLE TEXT
-  ========================== */
-
-  const scrambleText = (newText) => {
-    const chars = "!<>-_\\/[]{}—=+*^?#________";
-    let iterations = 0;
-
-    const interval = setInterval(() => {
-      if (!titleRef.current) {
-        clearInterval(interval);
-        return;
-      }
-
-      titleRef.current.innerText = newText
-        .split("")
-        .map((char, index) => {
-          if (index < iterations) {
-            return newText[index];
-          }
-
-          return chars[
-            Math.floor(Math.random() * chars.length)
-          ];
-        })
-        .join("");
-
-      if (iterations >= newText.length) {
-        clearInterval(interval);
-        titleRef.current.innerText = newText;
-      }
-
-      iterations += 0.5;
-    }, 30);
-  };
-
-  const handleSwitch = (target) => {
-    if (target === view) return;
-
-    setView(target);
-
-    scrambleText(
-      target === "projects"
-        ? "My Projects"
-        : "My Certificates"
-    );
-
-    setShowAllCerts(false);
-  };
-
-  /* =========================
-     PROJECT DATA
-  ========================== */
+  // =========================
+  // PROJECT DATA
+  // =========================
 
   const services = [
     {
-      icon: "fa-solid fa-display",
+      image: "/projects/QR CODE GENERATOR.png",
       title: "QR CODE GENERATOR",
+      category: "WEB APPLICATION",
       desc: "QR Code Generator adalah website yang memungkinkan pengguna membuat QR code dari teks atau link.",
+      tech: ["React", "JavaScript", "CSS"],
       link: "https://qrcodeditor.vercel.app/",
     },
     {
-      icon: "fa-solid fa-chart-line",
+      image: "/projects/IT SUPPORT BEKASI.png",
       title: "IT SUPPORT BEKASI",
+      category: "BUSINESS WEBSITE",
       desc: "Website IT Support Bekasi untuk layanan jasa IT di Bekasi.",
+      tech: ["React", "Tailwind CSS"],
       link: "https://itsupportbekasi.vercel.app/",
     },
     {
-      icon: "fa-brands fa-ubuntu",
+      image: "/projects/UBUNTU SERVER.png",
       title: "UBUNTU SERVER",
+      category: "SYSTEM ADMINISTRATION",
       desc: "Tutorial membangun Ubuntu Server menggunakan VirtualBox.",
+      tech: ["Ubuntu", "VirtualBox", "Apache"],
       link: "https://ubuntu-natar.vercel.app/",
     },
     {
-      icon: "fa-solid fa-graduation-cap",
+      image: "/projects/UBSI ONE.png",
       title: "UBSI ONE+",
+      category: "ACADEMIC PLATFORM",
       desc: "Platform layanan akademik terpusat untuk mahasiswa UBSI.",
+      tech: ["React", "Firebase"],
       link: "https://ubsioneplus.vercel.app/",
     },
     {
-      icon: "fa-brands fa-instagram",
+      image: "/projects/UNFOLLOW TRACKER INSTAGRAM.png",
       title: "UNFOLLOW TRACKER INSTAGRAM",
+      category: "WEB APPLICATION",
       desc: "Website untuk mengecek akun Instagram yang tidak follow back dan memantau daftar unfollowers.",
+      tech: ["React", "JavaScript"],
       link: "https://unfollowtrackersinstagram.vercel.app/",
     },
     {
-      icon: "fa-solid fa-book-open",
+      image: "/projects/SMART STUDY HUB.png",
       title: "SMART STUDY HUB",
+      category: "EDUCATION PLATFORM",
       desc: "Smart Study Hub adalah platform belajar berbasis AI yang mengintegrasikan ringkasan materi, presentasi otomatis, latihan soal, flashcard, dan alat produktivitas untuk membantu proses belajar menjadi lebih cepat dan terorganisir.",
+      tech: ["React", "AI", "Education"],
       link: "https://smartsstudyhub.vercel.app/",
     },
     {
-      icon: "fa-solid fa-book-open",
+      image: "/projects/NATARA HUB.png",
       title: "NATARA HUB",
+      category: "LEARNING PLATFORM",
       desc: "Platform belajar dan materi kuliah yang membantu mahasiswa mengakses materi, progress belajar, quiz, bookmark, dan berbagai kebutuhan akademik dalam satu tempat.",
+      tech: ["React", "Firebase"],
       link: "https://natara-hub.vercel.app/",
     },
-      {
-      icon: "fa-solid fa-flask",
+    {
+      image: "/projects/CHEMISTRY LABS.png",
       title: "CHEMISTRY LABS",
+      category: "EDUCATION WEBSITE",
       desc: "Website edukasi interaktif yang dirancang untuk membantu pelajar memahami ilmu kimia melalui materi terstruktur, mulai dari konsep dasar, struktur atom, sistem periodik unsur, hingga reaksi kimia. Dilengkapi tabel periodik interaktif yang menyajikan informasi setiap unsur untuk memberikan pengalaman belajar yang lebih menarik dan informatif.",
+      tech: ["React", "JavaScript", "CSS"],
       link: "https://chemistrylabs.vercel.app/",
     },
-          {
-      icon: "fa-solid fa-school",
+    {
+      image: "/projects/PINTARA.png",
       title: "PINTARA",
+      category: "PPDB MANAGEMENT SYSTEM",
       desc: "PINTARA merupakan platform pendaftaran peserta didik baru (PPDB) berbasis web yang memudahkan calon siswa melakukan registrasi, mengelola biodata, dan mengunggah dokumen persyaratan secara online. Dilengkapi dashboard khusus siswa dan admin untuk mengelola pendaftaran, verifikasi dokumen, pengumuman, serta hasil seleksi.",
+      tech: ["React", "PHP", "MySQL"],
       link: "https://pintaraa.vercel.app/",
     },
   ];
 
-  /* =========================
-     CERTIFICATE DATA
-  ========================== */
+  // =========================
+  // CERTIFICATE DATA
+  // =========================
 
   const certificates = [
     {
@@ -219,225 +185,288 @@ function Service() {
     },
   ];
 
-  /* =========================
-     DISPLAYED CERTIFICATES
-  ========================== */
-
   const displayedCerts = showAllCerts
     ? certificates
     : certificates.slice(0, 6);
 
-  /* =========================
-     RENDER
-  ========================== */
+  // =========================
+  // CLOSE MODAL WITH ESCAPE
+  // =========================
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setActiveCert(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  // =========================
+  // RENDER
+  // =========================
 
   return (
-    <section
-      id="service"
-      className={ServiceCSS.service}
-    >
-      {/* ================= HEADER ================= */}
+    <section id="service" className={ServiceCSS.service}>
+      {/* BACKGROUND EFFECTS */}
 
-      <div
-        className={ServiceCSS.header}
-        data-aos="fade-down"
-      >
-        <button
-          type="button"
-          className={ServiceCSS.navBtn}
-          onClick={() => handleSwitch("projects")}
-          disabled={view === "projects"}
-          aria-label="View projects"
-        >
-          ◀
-        </button>
+      <div className={ServiceCSS.backgroundGlow} />
+      <div className={ServiceCSS.backgroundGrid} />
 
-        <h2 ref={titleRef}>
-          {view === "projects"
-            ? "My Projects"
-            : "My Certificates"}
-        </h2>
+      <div className={ServiceCSS.contentWrapper}>
+        {/* MAIN HEADER */}
 
-        <button
-          type="button"
-          className={ServiceCSS.navBtn}
-          onClick={() => handleSwitch("certificates")}
-          disabled={view === "certificates"}
-          aria-label="View certificates"
-        >
-          ▶
-        </button>
-      </div>
-
-      {/* ================= CONTENT ================= */}
-
-      <AnimatePresence mode="wait">
-        {view === "projects" && (
-          <motion.div
-            key="projects"
-            initial={{
-              x: -60,
-              opacity: 0,
-            }}
-            animate={{
-              x: 0,
-              opacity: 1,
-            }}
-            exit={{
-              x: 60,
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.45,
-            }}
+        <div className={ServiceCSS.header}>
+          <span
+            className={ServiceCSS.eyebrow}
+            data-aos="fade-down"
+            data-aos-delay="100"
           >
-            <div className={ServiceCSS.service_cards}>
-              {services.map((service) => (
-                <article
-                  key={service.title}
-                  className={ServiceCSS.Service_card}
-                >
-                  <i
-                    className={service.icon}
-                    id={ServiceCSS.icon}
-                    aria-hidden="true"
+            <span className={ServiceCSS.eyebrowLine} />
+            MY CREATIVE JOURNEY
+          </span>
+
+          <h2
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            Works <span>&</span> Achievements
+          </h2>
+
+          <p
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            A collection of digital experiences I've built
+            and milestones I've achieved along the way.
+          </p>
+        </div>
+
+        {/* PROJECTS */}
+
+        <div className={ServiceCSS.projectsSection}>
+          <div className={ServiceCSS.sectionHeading}>
+            <div>
+              <span
+                className={ServiceCSS.sectionNumber}
+                data-aos="fade-right"
+                data-aos-delay="100"
+              >
+                01 / SELECTED WORKS
+              </span>
+
+              <h3
+                data-aos="fade-up"
+                data-aos-delay="200"
+              >
+                Projects
+              </h3>
+            </div>
+
+            <span
+              className={ServiceCSS.sectionCount}
+              data-aos="fade-left"
+              data-aos-delay="250"
+            >
+              {String(services.length).padStart(2, "0")} PROJECTS
+            </span>
+          </div>
+
+          <div className={ServiceCSS.projectsGrid}>
+            {services.map((project, index) => (
+              <motion.article
+                key={project.title}
+                className={ServiceCSS.projectCard}
+                data-aos="fade-up"
+                data-aos-delay={Math.min(index * 80, 400)}
+                whileHover={{ y: -7 }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* PROJECT IMAGE PREVIEW */}
+
+                <div className={ServiceCSS.projectVisual}>
+                  <span className={ServiceCSS.projectIndex}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <img
+                    src={project.image}
+                    alt={`${project.title} Preview`}
+                    className={ServiceCSS.projectPreview}
+                    loading="lazy"
                   />
 
-                  <h3>{service.title}</h3>
+                  <div className={ServiceCSS.projectVisualOverlay}>
+                    <span>{project.category}</span>
+                  </div>
+                </div>
 
-                  <p>{service.desc}</p>
+                {/* PROJECT INFORMATION */}
+
+                <div className={ServiceCSS.projectInfo}>
+                  <span className={ServiceCSS.projectCategory}>
+                    {project.category}
+                  </span>
+
+                  <h4>{project.title}</h4>
+
+                  <p>{project.desc}</p>
+
+                  <div className={ServiceCSS.techList}>
+                    {project.tech.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
 
                   <a
-                    href={service.link}
+                    href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={ServiceCSS.seeMoreBtn}
+                    className={ServiceCSS.projectLink}
                   >
-                    See More{" "}
+                    Explore Project
+
                     <i
-                      className="fa-solid fa-arrow-right-long"
+                      className="fa-solid fa-arrow-up-right-from-square"
                       aria-hidden="true"
                     />
                   </a>
-                </article>
-              ))}
-            </div>
-          </motion.div>
-        )}
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
 
-        {view === "certificates" && (
-          <motion.div
-            key="certificates"
-            initial={{
-              x: 60,
-              opacity: 0,
-            }}
-            animate={{
-              x: 0,
-              opacity: 1,
-            }}
-            exit={{
-              x: -60,
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.45,
-            }}
-          >
-            <div className={ServiceCSS.service_cards}>
-              {displayedCerts.map((cert) => (
-                <article
-                  key={cert.id}
-                  className={ServiceCSS.Service_card}
-                >
-                  <i
-                    className="fa-solid fa-certificate"
-                    id={ServiceCSS.icon}
-                    aria-hidden="true"
+        {/* CERTIFICATES */}
+
+        <div className={ServiceCSS.certificatesSection}>
+          <div className={ServiceCSS.sectionHeading}>
+            <div>
+              <span
+                className={ServiceCSS.sectionNumber}
+                data-aos="fade-right"
+                data-aos-delay="100"
+              >
+                02 / LEARNING JOURNEY
+              </span>
+
+              <h3
+                data-aos="fade-up"
+                data-aos-delay="200"
+              >
+                Certificates
+              </h3>
+            </div>
+
+            <span
+              className={ServiceCSS.sectionCount}
+              data-aos="fade-left"
+              data-aos-delay="250"
+            >
+              {String(certificates.length).padStart(2, "0")} CERTIFICATES
+            </span>
+          </div>
+
+          <div className={ServiceCSS.certificatesGrid}>
+            {displayedCerts.map((cert, index) => (
+              <motion.button
+                key={cert.id}
+                type="button"
+                className={ServiceCSS.certificateCard}
+                data-aos="fade-up"
+                data-aos-delay={Math.min(index * 70, 350)}
+                onClick={() => setActiveCert(cert)}
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.25 }}
+                aria-label={`View certificate ${cert.title}`}
+              >
+                <div className={ServiceCSS.certificateImageWrap}>
+                  <img
+                    src={cert.image}
+                    alt={cert.title}
+                    loading="lazy"
                   />
 
-                  <h3>{cert.title}</h3>
+                  <span className={ServiceCSS.certificateOverlay}>
+                    <i className="fa-solid fa-expand" />
+                    View Certificate
+                  </span>
+                </div>
 
-                  <p>{cert.org}</p>
+                <div className={ServiceCSS.certificateInfo}>
+                  <div>
+                    <h4>{cert.title}</h4>
+                    <p>{cert.org}</p>
+                  </div>
 
-                  <span>{cert.year}</span>
+                  <span className={ServiceCSS.certificateYear}>
+                    {cert.year}
+                  </span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
 
-                  <motion.button
-                    type="button"
-                    layoutId={`cert-${cert.id}`}
-                    className={ServiceCSS.seeMoreBtn}
-                    onClick={() => setActiveCert(cert)}
-                  >
-                    View{" "}
-                    <i
-                      className="fa-solid fa-up-right-and-down-left-from-center"
-                      aria-hidden="true"
-                    />
-                  </motion.button>
-                </article>
-              ))}
-            </div>
+          {certificates.length > 6 && (
+            <button
+              type="button"
+              className={ServiceCSS.certificatesToggle}
+              data-aos="fade-up"
+              data-aos-delay="400"
+              onClick={() => setShowAllCerts((prev) => !prev)}
+            >
+              {showAllCerts
+                ? "Show Less"
+                : "View All Certificates"}
 
-            {/* SEE MORE / SEE LESS */}
+              <i
+                className={`fa-solid ${
+                  showAllCerts
+                    ? "fa-arrow-up"
+                    : "fa-arrow-right"
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          )}
+        </div>
+      </div>
 
-            {certificates.length > 6 && (
-              <button
-                type="button"
-                className={ServiceCSS.seeMoreBtn}
-                style={{ marginTop: "20px" }}
-                onClick={() =>
-                  setShowAllCerts((prev) => !prev)
-                }
-              >
-                {showAllCerts ? "See Less" : "See More"}
-              </button>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ================= FULLSCREEN MODAL ================= */}
+      {/* CERTIFICATE MODAL */}
 
       <AnimatePresence>
         {activeCert && (
           <motion.div
             className={ServiceCSS.modalOverlay}
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={() => setActiveCert(null)}
           >
             <motion.div
               className={ServiceCSS.modalWrapper}
-              initial={{
-                scale: 0.85,
-                opacity: 0,
-              }}
-              animate={{
-                scale: 1,
-                opacity: 1,
-              }}
-              exit={{
-                scale: 0.85,
-                opacity: 0,
-              }}
-              transition={{
-                duration: 0.35,
-              }}
-              onClick={(e) => e.stopPropagation()}
+              initial={{ scale: 0.88, y: 20, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.88, y: 20, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={(event) => event.stopPropagation()}
             >
-              <motion.img
-                layoutId={`cert-${activeCert.id}`}
+              <img
                 src={activeCert.image}
                 alt={activeCert.title}
                 className={ServiceCSS.modalImage}
               />
+
+              <div className={ServiceCSS.modalCaption}>
+                <span>{activeCert.org}</span>
+                <h3>{activeCert.title}</h3>
+                <p>{activeCert.year}</p>
+              </div>
 
               <button
                 type="button"
