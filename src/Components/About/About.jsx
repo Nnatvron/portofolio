@@ -4,22 +4,23 @@ import { useEffect, useRef } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
+import { QRCodeSVG } from "qrcode.react";
 import AboutCSS from "./../About/About.module.css";
 
 function About() {
   const buttonRef = useRef(null);
 
   useEffect(() => {
-AOS.init({
-  duration: 850,
-  easing: "ease-out-cubic",
-  once: false,
-  mirror: true,
-  offset: 100,
-  anchorPlacement: "top-bottom",
-  debounceDelay: 50,
-  throttleDelay: 99,
-});
+    AOS.init({
+      duration: 850,
+      easing: "ease-out-cubic",
+      once: false,
+      mirror: true,
+      offset: 100,
+      anchorPlacement: "top-bottom",
+      debounceDelay: 50,
+      throttleDelay: 99,
+    });
 
     const handleMouseMove = (e) => {
       if (!buttonRef.current) return;
@@ -67,10 +68,9 @@ AOS.init({
     <section id="about" className={AboutCSS.about_section}>
       <div className={AboutCSS.about}>
 
-        {/* ================= ABOUT INFORMATION ================= */}
+        {/* ABOUT INFORMATION */}
 
         <div className={AboutCSS.about_info}>
-
           <div
             className={AboutCSS.about_eyebrow}
             data-aos="fade-down"
@@ -114,7 +114,7 @@ AOS.init({
             proyek dan eksplorasi teknologi baru.
           </p>
 
-          {/* ================= ACTION BUTTONS ================= */}
+          {/* ACTION BUTTONS */}
 
           <div
             className={AboutCSS.about_actions}
@@ -158,42 +158,138 @@ AOS.init({
             <span className={AboutCSS.meta_separator}></span>
             <span>INFORMATION TECHNOLOGY</span>
           </div>
-
         </div>
 
-        {/* ================= PORTRAIT PLACEHOLDER ================= */}
+        {/* DEVELOPER ID CARD */}
 
         <div
           className={AboutCSS.about_img}
           data-aos="fade-left"
           data-aos-delay="250"
         >
-          <div className={AboutCSS.portrait_frame}>
+          <div className={AboutCSS.id_card}>
 
-            <div className={AboutCSS.portrait_grid}></div>
+            {/* CARD HEADER */}
 
-            <div className={AboutCSS.portrait_glow}></div>
+            <div className={AboutCSS.id_card_header}>
+              <div className={AboutCSS.id_brand}>
+                <span className={AboutCSS.id_logo}>N</span>
 
-            <div className={AboutCSS.portrait_placeholder}>
-              <div className={AboutCSS.placeholder_content}>
-                <span className={AboutCSS.placeholder_number}>
-                  001
-                </span>
-
-                <div className={AboutCSS.placeholder_icon}>
-                  <span></span>
-                  <span></span>
+                <div>
+                  <strong>Natravell Sitra</strong>
+                  <small>PERSONAL DEVELOPER CARD</small>
                 </div>
+              </div>
 
-                <p>PORTRAIT</p>
-                <small>IMAGE WILL BE PLACED HERE</small>
+              <div className={AboutCSS.id_status}>
+                <span></span>
+                AVAILABLE
               </div>
             </div>
 
-            <div className={AboutCSS.portrait_label}>
-              <span className={AboutCSS.portrait_status}></span>
-              DEVELOPER PROFILE
+            {/* PORTRAIT */}
+
+            <div className={AboutCSS.id_portrait}>
+              <div className={AboutCSS.id_portrait_glow}></div>
+
+              <img
+                src="/images/natravell-profile.jpg"
+                alt="Natravell Sitra"
+                className={AboutCSS.id_photo}
+              />
+
+              <div className={AboutCSS.id_photo_overlay}></div>
+
+              <div className={AboutCSS.id_photo_number}>
+                PROFILE / 001
+              </div>
             </div>
+
+            {/* IDENTITY */}
+
+            <div className={AboutCSS.id_identity}>
+              <span className={AboutCSS.id_caption}>
+                THIS IS ME
+              </span>
+
+              <h3>Natravell Sitra</h3>
+
+              <div className={AboutCSS.id_profession}>
+                <span>&lt;/&gt;</span>
+                Front-End Web Developer
+              </div>
+            </div>
+
+            {/* DETAILS */}
+
+            <div className={AboutCSS.id_details}>
+              <div className={AboutCSS.id_detail}>
+                <i className="fa-solid fa-graduation-cap"></i>
+                <span>
+                  <strong>Education</strong>
+                  Universitas Bina Sarana Informatika
+                  <small>S1 Teknologi Informasi</small>
+                </span>
+              </div>
+
+              <div className={AboutCSS.id_detail}>
+                <i className="fa-solid fa-location-dot"></i>
+                <span>
+                  <strong>Location</strong>
+                  Bekasi, Indonesia
+                </span>
+              </div>
+
+              <div className={AboutCSS.id_detail}>
+                <i className="fa-solid fa-globe"></i>
+                <span>
+                  <strong>Portfolio</strong>
+                  natravellsitra.vercel.app
+                </span>
+              </div>
+            </div>
+
+            {/* SKILLS */}
+
+            <div className={AboutCSS.id_skills}>
+              <div className={AboutCSS.id_section_title}>
+                <span></span>
+                TECH STACK
+              </div>
+
+              <div className={AboutCSS.id_tech_icons}>
+                <i className="fa-brands fa-react" title="React"></i>
+                <i className="fa-brands fa-js" title="JavaScript"></i>
+                <i className="fa-brands fa-css3-alt" title="CSS"></i>
+                <i className="fa-brands fa-html5" title="HTML"></i>
+                <i className="fa-brands fa-php" title="PHP"></i>
+                <i className="fa-brands fa-node-js" title="Node.js"></i>
+                <i className="fa-brands fa-github" title="GitHub"></i>
+              </div>
+            </div>
+
+            {/* QR CODE */}
+
+            <div className={AboutCSS.id_footer}>
+              <div className={AboutCSS.id_motto}>
+                <strong>BUILD. CODE. INNOVATE.</strong>
+                <small>Turning ideas into digital experiences.</small>
+              </div>
+
+              <div className={AboutCSS.id_qr}>
+                <QRCodeSVG
+                  value="https://natravellsitra.vercel.app/"
+                  size={66}
+                  bgColor="#ffffff"
+                  fgColor="#111111"
+                  level="H"
+                  includeMargin={false}
+                />
+                <small>SCAN MY PORTFOLIO</small>
+              </div>
+            </div>
+
+            <div className={AboutCSS.id_bottom_line}></div>
 
           </div>
         </div>
